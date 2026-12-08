@@ -1,0 +1,20 @@
+[package]
+name = "elo-gtk"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+adw = { version = "0.9.2", package = "libadwaita", features = ["v1_8"] }
+futures-util = "0.3.34"
+gstreamer = "0.24.5"
+gstreamer-app = "0.24.5"
+gtk = { version = "0.11", package = "gtk4", features = ["v4_20"] }
+serde_json = "1.0.157"
+zbus = "6.6.0"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json = "1.0.157"

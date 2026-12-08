@@ -1,0 +1,148 @@
+//! Acesso à área de transferência da sessão, com duas estratégias:
+//!
+//! - **Extensão do GNOME Shell** (`app.elo.Clipboard`): o GNOME não expõe `data-control` no
+//!   Wayland, então só uma extensão consegue observar mudanças em segundo plano.
+//! - **wl-clipboard**: `wl-paste --watch` em compositores com `data-control` (KDE, wlroots).
+
+use std::sync::Arc;
+
+use base64::Engine;
+use futures_util::StreamExt;
+use tokio::io::AsyncBufReadExt;
+use tokio::sync::mpsc;
+use zbus::proxy;
+
+use crate::plugins::{BoxFuture, run_program};
+
+#[proxy(interface = "app.elo.Clipboard", default_service = "app.elo.Clipboard", default_path = "/app/elo/Clipboard")]
+trait ShellClipboard {
+    fn get_text(&self) -> zbus::Result<String>;
+    fn set_text(&self, text: &str) -> zbus::Result<()>;
+    #[zbus(signal)]
+    fn changed(&self, text: String) -> zbus::Result<()>;
+}
+
+trait ClipboardBackend: Send + Sync {
+    fn read(&self) -> BoxFuture<Option<String>>;
+    fn write(&self, text: String) -> BoxFuture<()>;
+    /// Manda cada texto novo copiado para `changes`.
+    fn watch(self: Arc<Self>, changes: mpsc::UnboundedSender<String>);
+}
+
+struct ShellExtensionBackend {
+    proxy: ShellClipboardProxy<'static>,
+}
+
+impl ClipboardBackend for ShellExtensionBackend {
+    fn read(&self) -> BoxFuture<Option<String>> {
+        let proxy = self.proxy.clone();
+        Box::pin(async move { proxy.get_text().await.ok() })
+    }
+
+    fn write(&self, text: String) -> BoxFuture<()> {
+        let proxy = self.proxy.clone();
+        Box::pin(async move {
+            if let Err(error) = proxy.set_text(&text).await {
+                tracing::warn!("extensão não gravou a área de transferência: {error}");
+            }
+        })
+    }
+
+    fn watch(self: Arc<Self>, changes: mpsc::UnboundedSender<String>) {
+        tokio::spawn(async move {
+            let Ok(mut stream) = self.proxy.receive_changed().await else {
+                return;
+            };
+            while let Some(signal) = stream.next().await {
+                let Ok(args) = signal.args() else {
+                    continue;
+                };
+                if changes.send(args.text).is_err() {
+                    return;
+                }
+            }
+        });
+    }
+}
+
+struct WlClipboardBackend;
+
+impl ClipboardBackend for WlClipboardBackend {
+    fn read(&self) -> BoxFuture<Option<String>> {
+        Box::pin(async { run_program("wl-paste", &["--no-newline", "--type", "text"]).await.ok() })
+    }
+
+    fn write(&self, text: String) -> BoxFuture<()> {
+        Box::pin(async move {
+            let child = tokio::process::Command::new("wl-copy").arg("--").arg(&text).spawn();
+            let Ok(mut child) = child else {
+                tracing::warn!("wl-copy não está instalado");
+                return;
+            };
+            let _ = child.wait().await;
+        })
+    }
+
+    /// Cada mudança chega numa linha em base64, para o texto poder ter quebras de linha.
+    fn watch(self: Arc<Self>, changes: mpsc::UnboundedSender<String>) {
+        tokio::spawn(async move {
+            let child = tokio::process::Command::new("wl-paste")
+                .args(["--no-newline", "--type", "text", "--watch", "sh", "-c", "base64 -w0; echo"])
+                .stdout(std::process::Stdio::piped())
+                .stderr(std::process::Stdio::null())
+                .kill_on_drop(true)
+                .spawn();
+            let Some(stdout) = child.ok().and_then(|mut child| child.stdout.take()) else {
+                tracing::warn!("sem como observar a área de transferência: instale a extensão do Elo no GNOME");
+                return;
+            };
+            let mut lines = tokio::io::BufReader::new(stdout).lines();
+            while let Ok(Some(line)) = lines.next_line().await {
+                let decoded = base64::engine::general_purpose::STANDARD.decode(line.trim()).unwrap_or_default();
+                if changes.send(String::from_utf8_lossy(&decoded).into_owned()).is_err() {
+                    return;
+                }
+            }
+            tracing::warn!("wl-paste --watch parou: no GNOME, instale a extensão do Elo");
+        });
+    }
+}
+
+/// A estratégia escolhida para esta sessão.
+#[derive(Clone)]
+pub struct ClipboardAccess {
+    backend: Arc<dyn ClipboardBackend>,
+}
+
+impl ClipboardAccess {
+    /// Extensão do GNOME se estiver ativa; senão wl-clipboard.
+    pub async fn detect(bus: &zbus::Connection) -> ClipboardAccess {
+        let proxy = ShellClipboardProxy::new(bus).await.ok();
+        let has_extension = match &proxy {
+            Some(proxy) => proxy.inner().introspect().await.is_ok() && proxy.get_text().await.is_ok(),
+            None => false,
+        };
+        let backend: Arc<dyn ClipboardBackend> = if let (true, Some(proxy)) = (has_extension, proxy) {
+            tracing::info!("área de transferência: extensão do GNOME Shell");
+            Arc::new(ShellExtensionBackend { proxy })
+        } else {
+            tracing::info!("área de transferência: wl-clipboard");
+            Arc::new(WlClipboardBackend)
+        };
+        ClipboardAccess { backend }
+    }
+
+    pub async fn read(&self) -> Option<String> {
+        self.backend.read().await
+    }
+
+    pub async fn write(&self, text: String) {
+        self.backend.write(text).await;
+    }
+
+    pub fn watch(&self) -> mpsc::UnboundedReceiver<String> {
+        let (sender, receiver) = mpsc::unbounded_channel();
+        self.backend.clone().watch(sender);
+        receiver
+    }
+}

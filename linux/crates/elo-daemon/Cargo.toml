@@ -1,0 +1,30 @@
+[package]
+name = "elo-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+base64 = "0.23.1"
+dirs = "7.0.0"
+elo-link = { version = "0.1.0", path = "../elo-link" }
+elo-protocol = { version = "0.1.0", path = "../elo-protocol" }
+futures-util = "0.3.34"
+gethostname = "1.1.0"
+hex = "0.4.3"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+md-5 = "0.11.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+zbus = { version = "6.6.0", default-features = false, features = ["tokio", "proxy", "service", "tracing"] }
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "elod"
+path = "src/main.rs"

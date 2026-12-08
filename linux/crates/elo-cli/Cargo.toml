@@ -1,0 +1,17 @@
+[package]
+name = "elo-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1.0.157"
+zbus = "6.6.0"
+
+[lints]
+workspace = true
+
+
+[[bin]]
+name = "elo"
+path = "src/main.rs"
