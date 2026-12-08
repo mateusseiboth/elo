@@ -43,4 +43,9 @@ Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo 
   área de trabalho: `gtk4-broadwayd :N --port 80N` + `GDK_BACKEND=broadway` + `google-chrome --headless
   --screenshot`, um `broadwayd` novo por captura (reaproveitar mostra quadro velho).
 - Nunca `pkill -f` com texto que apareça na própria linha de comando do shell: ele mata o shell.
-  Use `pkill -x elod`.
+  E nunca `pkill -x elod` durante testes: derruba também o serviço real do dono. Encerre só os de
+  teste pelo executável (`readlink /proc/<pid>/exe` terminando em `target/debug/elod`).
+- O GNOME 51 só carrega provedores de busca de diretórios de sistema; por isso a busca do Elo é
+  registrada pela extensão. Para testar a extensão sem mexer na sessão: `gnome-shell --headless
+  --virtual-monitor 1280x800` em `dbus-run-session`, com `GSETTINGS_BACKEND=keyfile`,
+  `XDG_CONFIG_HOME`/`XDG_DATA_HOME` próprios e `XDG_RUNTIME_DIR` curto (socket ≤ 108 bytes).

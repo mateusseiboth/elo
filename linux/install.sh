@@ -24,7 +24,8 @@ mkdir -p "$extension"
 cp "$here/gnome-extension/elo-clipboard@elo.app/"* "$extension/"
 
 systemctl --user daemon-reload
-systemctl --user enable --now elod.service
+systemctl --user enable elod.service
+systemctl --user restart elod.service
 # No Wayland o Shell só enxerga extensão nova depois de sair e entrar; até lá o `enable` falha.
 # Nesse caso a extensão entra direto na lista de habilitadas e carrega na próxima sessão.
 if ! gnome-extensions enable elo-clipboard@elo.app 2>/dev/null && command -v gsettings >/dev/null; then
