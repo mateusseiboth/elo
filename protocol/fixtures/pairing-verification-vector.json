@@ -1,0 +1,7 @@
+{
+  "description": "SPKI DER fictícios; a chave maior (comparação de bytes sem sinal) vai primeiro, depois o timestamp em decimal.",
+  "localPublicKeyHex": "a31c06bd463e3923bc1aadbde48b16976c080717373b819a068f32b7a6b38b6b38729647cfde01c2ce28b26c57472737f5c3561a1761185bd8589a43ce0bba75891ff9ec60148d4bd4a09ee2dc5c9331b4110ba93ac54afc14da3b",
+  "remotePublicKeyHex": "dd19614774a2d55d295e5a35ab44b3efaea5129ba22b88ba3e29766145fdeca3b08e38af53d7c4c60e3ad208ce5066441036e9f191e0b75036a77f65e2eaa4752443233fbe8f8943bf956de595665c38ffff23827e17c10cdc1c27",
+  "timestamp": 1765190400,
+  "expectedKey": "B0843EBD"
+}

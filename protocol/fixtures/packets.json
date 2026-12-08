@@ -1,0 +1,159 @@
+{
+  "identity-discovery": {
+    "id": 0,
+    "type": "kdeconnect.identity",
+    "body": {
+      "deviceId": "740bd4b9b4184ee497d6caf1da8151be",
+      "deviceName": "Notebook",
+      "protocolVersion": 8,
+      "tcpPort": 1716
+    }
+  },
+  "identity-connection": {
+    "id": 0,
+    "type": "kdeconnect.identity",
+    "body": {
+      "deviceId": "740bd4b9b4184ee497d6caf1da8151be",
+      "deviceName": "Notebook",
+      "protocolVersion": 8,
+      "targetDeviceId": "abcdef1234567890abcdef1234567890",
+      "targetProtocolVersion": 8
+    }
+  },
+  "identity-full": {
+    "id": 0,
+    "type": "kdeconnect.identity",
+    "body": {
+      "deviceId": "740bd4b9b4184ee497d6caf1da8151be",
+      "deviceName": "Notebook",
+      "deviceType": "laptop",
+      "protocolVersion": 8,
+      "incomingCapabilities": ["kdeconnect.ping", "kdeconnect.elo.gallery.request"],
+      "outgoingCapabilities": ["kdeconnect.ping", "kdeconnect.elo.gallery.items"]
+    }
+  },
+  "pair-request": {
+    "id": 0,
+    "type": "kdeconnect.pair",
+    "body": { "pair": true, "timestamp": 1765190400 }
+  },
+  "pair-reject": {
+    "id": 0,
+    "type": "kdeconnect.pair",
+    "body": { "pair": false }
+  },
+  "ping": {
+    "id": 0,
+    "type": "kdeconnect.ping",
+    "body": { "message": "Olá" }
+  },
+  "battery": {
+    "id": 0,
+    "type": "kdeconnect.battery",
+    "body": { "currentCharge": 15, "isCharging": false, "thresholdEvent": 1 }
+  },
+  "clipboard": {
+    "id": 0,
+    "type": "kdeconnect.clipboard",
+    "body": { "content": "texto copiado" }
+  },
+  "clipboard-connect": {
+    "id": 0,
+    "type": "kdeconnect.clipboard.connect",
+    "body": { "content": "texto copiado", "timestamp": 1765190400000 }
+  },
+  "mpris-player-list": {
+    "id": 0,
+    "type": "kdeconnect.mpris",
+    "body": { "playerList": ["Spotify", "Firefox"], "supportAlbumArtPayload": true }
+  },
+  "mpris-player": {
+    "id": 0,
+    "type": "kdeconnect.mpris",
+    "body": {
+      "player": "Spotify",
+      "title": "Faixa",
+      "artist": "Artista",
+      "album": "Álbum",
+      "isPlaying": true,
+      "pos": 42000,
+      "length": 180000,
+      "volume": 80,
+      "canPause": true,
+      "canPlay": true,
+      "canGoNext": true,
+      "canGoPrevious": true,
+      "canSeek": true
+    }
+  },
+  "mpris-action": {
+    "id": 0,
+    "type": "kdeconnect.mpris.request",
+    "body": { "player": "Spotify", "action": "PlayPause" }
+  },
+  "share-file": {
+    "id": 0,
+    "type": "kdeconnect.share.request",
+    "body": { "filename": "foto.jpg", "lastModified": 1765190400000, "open": false },
+    "payloadSize": 882,
+    "payloadTransferInfo": { "port": 1739 }
+  },
+  "share-url": {
+    "id": 0,
+    "type": "kdeconnect.share.request",
+    "body": { "url": "https://kde.org" }
+  },
+  "notification": {
+    "id": 0,
+    "type": "kdeconnect.notification",
+    "body": {
+      "id": "0|org.telegram|1|null|10123",
+      "appName": "Telegram",
+      "title": "Ana",
+      "text": "Chegando",
+      "ticker": "Ana: Chegando",
+      "isClearable": true,
+      "time": "1765190400000",
+      "requestReplyId": "17499937-334b-4704-9c2c-24a0bcd4155a",
+      "actions": ["Marcar como lida"]
+    }
+  },
+  "telephony-ringing": {
+    "id": 0,
+    "type": "kdeconnect.telephony",
+    "body": { "event": "ringing", "contactName": "Ana", "phoneNumber": "+55 11 99999-0000" }
+  },
+  "elo-gallery-items": {
+    "id": 0,
+    "type": "kdeconnect.elo.gallery.items",
+    "body": {
+      "album": "Camera",
+      "hasMore": true,
+      "items": [
+        {
+          "id": "1001",
+          "filename": "IMG_20261208_101500.jpg",
+          "mime": "image/jpeg",
+          "takenAt": 1765188900000,
+          "size": 3481234,
+          "width": 4000,
+          "height": 3000
+        }
+      ]
+    }
+  },
+  "elo-gallery-thumbnail": {
+    "id": 0,
+    "type": "kdeconnect.elo.gallery.thumbnail",
+    "body": { "itemId": "1001", "size": 256 },
+    "payloadSize": 18234,
+    "payloadTransferInfo": { "port": 1740 }
+  },
+  "elo-camera-stream": {
+    "id": 0,
+    "type": "kdeconnect.elo.camera",
+    "body": { "streaming": true, "codec": "h264", "width": 1280, "height": 720, "fps": 30 },
+    "payloadSize": -1,
+    "payloadTransferInfo": { "port": 1741 }
+  }
+}

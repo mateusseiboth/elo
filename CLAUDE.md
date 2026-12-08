@@ -1,0 +1,46 @@
+# Elo: instruções do projeto
+
+Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo KDE Connect v8.
+
+## Estrutura
+
+- `protocol/`: contrato. `README.md` descreve a base KDE Connect e as extensões `kdeconnect.elo.*`;
+  `fixtures/` tem os pacotes de exemplo e o vetor do código de pareamento. Mudou pacote, mude aqui primeiro.
+- `linux/`: workspace Rust.
+  - `elo-protocol`: pacote, identidade, pareamento (sem IO).
+  - `elo-link`: certificado, TLS (rustls), descoberta UDP, handshake, payload.
+  - `elo-daemon`: `elod`, plugins e API D-Bus `app.elo.Daemon`.
+  - `elo-gtk`: app GTK4/libadwaita que fala com o daemon pelo D-Bus.
+- `android/`: Kotlin + Jetpack Compose. `:protocol` (JVM puro, espelho do `elo-protocol`) e `:app`.
+
+## Regras deste projeto
+
+- **Sem TDD aqui**: o dono dispensou testes novos ("não precisa de testes, segue sem"). Os testes
+  que já existem em `linux/crates/elo-protocol/tests` continuam e precisam passar.
+- **Build em série e com prioridade baixa**: a máquina compila o LineageOS ao mesmo tempo. Todo
+  build passa pelo mesmo lock:
+  `flock <raiz do repo>/.build.lock nice -n 19 <cargo ... | ./gradlew ...>`.
+- Plugins são **Strategy**: um mapa tipo de pacote → handler. Nada de `if`/`else` em cadeia por tipo.
+- Nomes: verbo/prefixo em inglês (`send`, `upload`, `find`, `is`, `has`, `on`), substantivo do domínio pode
+  ficar em português.
+- Texto de tela em português, curto, sem travessão, dizendo o que aconteceu e o que fazer.
+- Não instale nada no celular nem rode `adb install` sem o dono pedir.
+- Portão de saída: Linux `cargo fmt --check`, `cargo clippy --all-targets` (pedantic, sem avisos),
+  `cargo test`; Android `./gradlew :app:assembleDebug :protocol:build :app:lint` sem erros.
+- O dono quer o app **bonito**: visual é requisito, não acabamento. Linux usa `elo-gtk/src/style.css`
+  sobre as cores do libadwaita; Android usa Material You.
+
+## Descobertas que poupam tempo
+
+- Rust: `linux/rust-toolchain.toml` fixa 1.100.1 (gtk-rs 0.11 exige ≥ 1.92); o `stable` padrão da
+  máquina fica em 1.90 por causa do Mosaic. zbus 6: sem API bloqueante (`zbus::block_on`),
+  `zvariant::Value` virou `zbus::Variant`, builders só falham no `build()`.
+- Android: `JAVA_HOME=/usr/lib/jvm/java-17-temurin-jdk` (o diretório do JDK 21 está vazio).
+- `gstreamer-rs` usa glib 0.21 e o gtk4 usa 0.22: o `paintable` do `gtk4paintablesink` atravessa por
+  ponteiro (`elo-gtk/src/mirror.rs`).
+- Testar sem celular: dois `elod` na mesma máquina, o segundo em `dbus-run-session` com
+  `XDG_CONFIG_HOME` próprio e `deviceType: "phone"` no `config.json`. Para ver a interface sem mexer na
+  área de trabalho: `gtk4-broadwayd :N --port 80N` + `GDK_BACKEND=broadway` + `google-chrome --headless
+  --screenshot`, um `broadwayd` novo por captura (reaproveitar mostra quadro velho).
+- Nunca `pkill -f` com texto que apareça na própria linha de comando do shell: ele mata o shell.
+  Use `pkill -x elod`.
