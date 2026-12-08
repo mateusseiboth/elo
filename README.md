@@ -1,0 +1,63 @@
+<p align="center"><img src="docs/icon.svg" width="96" alt=""></p>
+
+# Elo
+
+Celular Android e computador Linux funcionando como um só, no estilo da integração entre iPhone e
+Mac: a música do celular aparece no controle de mídia do GNOME, o que você copia num lado cola no
+outro, as fotos do celular abrem no computador, as notificações e os SMS chegam na mesa, e a
+câmera do celular vira webcam.
+
+O Elo fala o protocolo do **KDE Connect** (versão 8), com extensões próprias para o que o KDE
+Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConnect e o Valent.
+
+| Escuro | Claro | Galeria do celular |
+|---|---|---|
+| ![](docs/screenshots/device-dark.png) | ![](docs/screenshots/device-light.png) | ![](docs/screenshots/gallery.png) |
+
+## O que faz
+
+| Função | Celular → computador | Computador → celular |
+|---|---|---|
+| Mídia | Players do celular viram players MPRIS: aparecem no GNOME e respondem às teclas de mídia | Controle dos players do computador, com capa |
+| Área de transferência | Copiou, colou do outro lado | Igual |
+| Compartilhar | Arquivos, links e texto pelo menu de compartilhar | Arquivos, links e texto (Nautilus, app, `elo send`) |
+| Galeria | Navegar nas fotos do celular com miniaturas; foto nova avisa e abre na hora | O celular navega em `~/Imagens` e `~/Vídeos` |
+| Notificações | Espelhadas, com ações, resposta rápida e dispensa sincronizada | Opcional (desligado por padrão) |
+| SMS | Conversas, leitura e envio pelo computador | |
+| Chamadas | Aviso com atender, recusar e silenciar; a música do computador pausa | |
+| Handoff | Sugestão "continuar no computador" | Sugestão "continuar no celular" |
+| Webcam | Câmera do celular como câmera do PipeWire | |
+| Tela | Espelhar e controlar o celular com mouse e teclado | |
+| Touchpad e teclado | | Celular controla o computador |
+| Encontrar | Faz o computador tocar | Faz o celular tocar alto |
+| Mais | Bateria, sinal da operadora, contatos | Bateria, volume, bloquear, comandos |
+
+## Estrutura
+
+| Pasta | O que é |
+|---|---|
+| [`protocol/`](protocol) | O contrato entre os dois apps: base KDE Connect e extensões `kdeconnect.elo.*`, com fixtures lidas pelos dois lados |
+| [`linux/`](linux) | Rust: `elod` (daemon), `elo-gtk` (app GTK4/libadwaita), `elo` (linha de comando), extensão do GNOME Shell |
+| [`android/`](android) | Kotlin + Jetpack Compose (Material You) |
+
+## Instalar
+
+**Linux** (sem root, em `~/.local`):
+
+```sh
+cd linux
+./install.sh
+```
+
+Depois, saia e entre na sessão para ativar a extensão do GNOME que permite a área de
+transferência automática. Detalhes em [`linux/README.md`](linux/README.md).
+
+**Android**: veja [`android/README.md`](android/README.md). O APK de depuração sai em
+`android/app/build/outputs/apk/debug/app-debug.apk`.
+
+Os dois aparelhos precisam estar na mesma rede (ou use "Adicionar por endereço" para VPN). No
+Fedora Workstation as portas 1716 a 1764 já ficam liberadas no firewall.
+
+## Licença
+
+GPL-3.0-or-later.
