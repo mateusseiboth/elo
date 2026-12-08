@@ -38,8 +38,9 @@ pub fn show(
         window.present();
         return;
     }
-    let window = adw::ApplicationWindow::builder().application(app).title("Elo").default_width(1040).default_height(720).build();
-    window.set_content(Some(&build_status("Conectando", "Procurando o serviço do Elo.", "content-loading-symbolic")));
+    let window =
+        adw::ApplicationWindow::builder().application(app).title("CapivaConnect").default_width(1040).default_height(720).build();
+    window.set_content(Some(&build_status("Conectando", "Procurando o serviço do CapivaConnect.", "content-loading-symbolic")));
     window.present();
     glib::spawn_future_local(async move {
         glib::g_debug!("elo", "conectando ao daemon");
@@ -77,7 +78,8 @@ fn build_status(title: &str, description: &str, icon: &str) -> adw::StatusPage {
 
 /// O daemon não respondeu: oferece iniciar e tentar de novo.
 fn build_offline_page(window: &adw::ApplicationWindow) -> gtk::Widget {
-    let page = build_status("O Elo não está rodando", "Inicie o serviço para ver os aparelhos.", "network-offline-symbolic");
+    let page =
+        build_status("O CapivaConnect não está rodando", "Inicie o serviço para ver os aparelhos.", "network-offline-symbolic");
     let button =
         gtk::Button::builder().label("Iniciar").halign(gtk::Align::Center).css_classes(["pill", "suggested-action"]).build();
     let app_window = window.clone();
@@ -123,12 +125,16 @@ fn build_layout(client: Client, window: adw::ApplicationWindow) -> Rc<AppState> 
     let navigation = adw::NavigationView::new();
     let empty = adw::ToolbarView::new();
     empty.add_top_bar(&adw::HeaderBar::new());
-    empty.set_content(Some(&build_status("Escolha um aparelho", "Abra o Elo no celular na mesma rede.", "phone-symbolic")));
-    navigation.add(&adw::NavigationPage::new(&empty, "Elo"));
+    empty.set_content(Some(&build_status(
+        "Escolha um aparelho",
+        "Abra o CapivaConnect no celular na mesma rede.",
+        "phone-symbolic",
+    )));
+    navigation.add(&adw::NavigationPage::new(&empty, "CapivaConnect"));
 
     let split = adw::NavigationSplitView::new();
     split.set_sidebar(Some(&adw::NavigationPage::new(&sidebar, "Aparelhos")));
-    split.set_content(Some(&adw::NavigationPage::new(&navigation, "Elo")));
+    split.set_content(Some(&adw::NavigationPage::new(&navigation, "CapivaConnect")));
     let toasts = adw::ToastOverlay::new();
     toasts.set_child(Some(&split));
     window.set_content(Some(&toasts));

@@ -1,13 +1,13 @@
-<p align="center"><img src="docs/icon.svg" width="96" alt=""></p>
+<p align="center"><img src="linux/dist/br.com.capivapp.connect.png" width="128" alt=""></p>
 
-# Elo
+# CapivaConnect
 
 Celular Android e computador Linux funcionando como um só, no estilo da integração entre iPhone e
 Mac: a música do celular aparece no controle de mídia do GNOME, o que você copia num lado cola no
 outro, as fotos do celular abrem no computador, as notificações e os SMS chegam na mesa, e a
 câmera do celular vira webcam.
 
-O Elo fala o protocolo do **KDE Connect** (versão 8), com extensões próprias para o que o KDE
+O CapivaConnect fala o protocolo do **KDE Connect** (versão 8), com extensões próprias para o que o KDE
 Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConnect e o Valent.
 
 | Escuro | Claro | Galeria do celular |

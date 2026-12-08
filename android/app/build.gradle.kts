@@ -1,9 +1,17 @@
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Chave de upload da Play Store: fica fora do repositório (público). Caminho em CAPIVA_KEYSTORE ou
+// ~/.config/capivaconnect/upload-keystore.properties. Sem ela, o release sai sem assinatura.
+val uploadKeystore = Properties().apply {
+    val path = System.getenv("CAPIVA_KEYSTORE") ?: "${System.getProperty("user.home")}/.config/capivaconnect/upload-keystore.properties"
+    file(path).takeIf { it.exists() }?.inputStream()?.use(::load)
 }
 
 kotlin {
@@ -13,15 +21,15 @@ kotlin {
 }
 
 android {
-    namespace = "app.elo.android"
+    namespace = "br.com.capivapp.connect"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.elo.android"
+        applicationId = "br.com.capivapp.connect"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     buildFeatures {
@@ -34,8 +42,18 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    signingConfigs {
+        create("upload") {
+            uploadKeystore.getProperty("storeFile")?.let { storeFile = file(it) }
+            storePassword = uploadKeystore.getProperty("storePassword")
+            keyAlias = uploadKeystore.getProperty("keyAlias")
+            keyPassword = uploadKeystore.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         getByName("release") {
+            signingConfig = signingConfigs.getByName("upload").takeIf { uploadKeystore.isNotEmpty() }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

@@ -1,6 +1,6 @@
 //! Acesso à área de transferência da sessão, com duas estratégias:
 //!
-//! - **Extensão do GNOME Shell** (`app.elo.Clipboard`): o GNOME não expõe `data-control` no
+//! - **Extensão do GNOME Shell** (`br.com.capivapp.connect.Clipboard`): o GNOME não expõe `data-control` no
 //!   Wayland, então só uma extensão consegue observar mudanças em segundo plano. Ela também lê e
 //!   grava imagem e arquivos copiados.
 //! - **wl-clipboard**: `wl-paste --watch` em compositores com `data-control` (KDE, wlroots). Lá a
@@ -17,7 +17,11 @@ use zbus::proxy;
 
 use crate::plugins::{BoxFuture, run_program};
 
-#[proxy(interface = "app.elo.Clipboard", default_service = "app.elo.Clipboard", default_path = "/app/elo/Clipboard")]
+#[proxy(
+    interface = "br.com.capivapp.connect.Clipboard",
+    default_service = "br.com.capivapp.connect.Clipboard",
+    default_path = "/br/com/capivapp/connect/Clipboard"
+)]
 trait ShellClipboard {
     fn get_text(&self) -> zbus::Result<String>;
     fn set_text(&self, text: &str) -> zbus::Result<()>;
@@ -169,7 +173,7 @@ impl ClipboardBackend for WlClipboardBackend {
                 .kill_on_drop(true)
                 .spawn();
             let Some(stdout) = child.ok().and_then(|mut child| child.stdout.take()) else {
-                tracing::warn!("sem como observar a área de transferência: instale a extensão do Elo no GNOME");
+                tracing::warn!("sem como observar a área de transferência: instale a extensão do CapivaConnect no GNOME");
                 return;
             };
             let mut lines = tokio::io::BufReader::new(stdout).lines();
@@ -179,7 +183,7 @@ impl ClipboardBackend for WlClipboardBackend {
                     return;
                 }
             }
-            tracing::warn!("wl-paste --watch parou: no GNOME, instale a extensão do Elo");
+            tracing::warn!("wl-paste --watch parou: no GNOME, instale a extensão do CapivaConnect");
         });
     }
 }

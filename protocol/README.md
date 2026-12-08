@@ -1,6 +1,6 @@
-# Protocolo do Elo
+# Protocolo do CapivaConnect
 
-O Elo fala o **protocolo KDE Connect versão 8**. Qualquer app Elo conversa com o KDE Connect
+O CapivaConnect fala o **protocolo KDE Connect versão 8**. Qualquer app CapivaConnect conversa com o KDE Connect
 oficial, o GSConnect e o Valent, e o contrário também vale. Tudo o que o KDE Connect não cobre
 entra como **extensão**, em pacotes `kdeconnect.elo.*`: o nome segue o padrão
 `^kdeconnect(\.[a-z_]+)+$` da especificação, e implementações que não conhecem esses tipos
@@ -29,6 +29,9 @@ Conferido no código do `kdeconnect-kde` e do `kdeconnect-android`.
 | Pacote máximo | 32 MiB por linha. |
 
 ## Extensões `kdeconnect.elo.*`
+
+O prefixo `elo` vem do primeiro nome do projeto. Ele fica assim de propósito: é formato de rede,
+ninguém vê, e trocar quebraria a conversa entre versões.
 
 Toda extensão entra em `incomingCapabilities`/`outgoingCapabilities`. O lado que não anuncia
 a capacidade não recebe o pacote.

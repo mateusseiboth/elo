@@ -1,8 +1,12 @@
-//! Cliente da API D-Bus `app.elo.Daemon` do `elod`.
+//! Cliente da API D-Bus `br.com.capivapp.connect.Daemon` do `elod`.
 
 use serde_json::Value;
 
-#[zbus::proxy(interface = "app.elo.Daemon", default_service = "app.elo.Daemon", default_path = "/app/elo/Daemon")]
+#[zbus::proxy(
+    interface = "br.com.capivapp.connect.Daemon",
+    default_service = "br.com.capivapp.connect.Daemon",
+    default_path = "/br/com/capivapp/connect/Daemon"
+)]
 pub trait Daemon {
     fn local_device(&self) -> zbus::Result<String>;
     fn list_devices(&self) -> zbus::Result<String>;

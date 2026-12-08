@@ -15,7 +15,7 @@ use super::Plugin;
 use crate::daemon::{Daemon, now_millis};
 
 /// Apps cujas notificações não fazem sentido no celular.
-const IGNORED_APPS: [&str; 2] = ["Elo", "KDE Connect"];
+const IGNORED_APPS: [&str; 2] = ["CapivaConnect", "KDE Connect"];
 
 type NotifyArgs = (String, u32, String, String, String, Vec<String>, HashMap<String, OwnedVariant>, i32);
 

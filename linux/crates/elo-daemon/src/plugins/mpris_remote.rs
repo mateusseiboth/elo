@@ -53,7 +53,7 @@ impl RootInterface {
 
     #[zbus(property)]
     fn desktop_entry(&self) -> String {
-        "app.elo.Elo".into()
+        "br.com.capivapp.connect".into()
     }
 
     #[zbus(property)]
@@ -165,8 +165,8 @@ impl PlayerInterface {
     #[zbus(property)]
     fn metadata(&self) -> HashMap<String, Variant<'static>> {
         let mut metadata: HashMap<String, Variant<'static>> = HashMap::new();
-        let track = ObjectPath::try_from(format!("/app/elo/track/{}", sanitize_identifier(&self.text("title"))))
-            .unwrap_or_else(|_| ObjectPath::from_static_str_unchecked("/app/elo/track"));
+        let track = ObjectPath::try_from(format!("/br/com/capivapp/connect/track/{}", sanitize_identifier(&self.text("title"))))
+            .unwrap_or_else(|_| ObjectPath::from_static_str_unchecked("/br/com/capivapp/connect/track"));
         metadata.insert("mpris:trackid".into(), Variant::from(track));
         metadata.insert("mpris:length".into(), Variant::I64(self.number("length") * 1000));
         metadata.insert("xesam:title".into(), Variant::from(self.text("title")));

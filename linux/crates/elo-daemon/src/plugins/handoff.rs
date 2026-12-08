@@ -97,7 +97,7 @@ impl Plugin for Handoff {
                         true => "url",
                         false => "text",
                     };
-                    json!({ "kind": kind, "url": args["url"], "text": args["text"], "title": args["title"], "app": "Elo" })
+                    json!({ "kind": kind, "url": args["url"], "text": args["text"], "title": args["title"], "app": "CapivaConnect" })
                 }
                 _ => json!({ "clear": true }),
             };

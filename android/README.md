@@ -1,10 +1,10 @@
-# Elo para Android
+# CapivaConnect para Android
 
-App Android do Elo: integração celular ↔ computador no estilo Continuity, sobre o protocolo
+App Android do CapivaConnect: integração celular ↔ computador no estilo Continuity, sobre o protocolo
 KDE Connect v8 (contrato em [`../protocol/README.md`](../protocol/README.md)). Conversa com o
-`elod` do Elo e também com o KDE Connect oficial e o GSConnect.
+`elod` do CapivaConnect e também com o KDE Connect oficial e o GSConnect.
 
-- applicationId `app.elo.android`, minSdk 29, targetSdk 36, compileSdk 37 (as bibliotecas
+- applicationId `br.com.capivapp.connect`, minSdk 29, targetSdk 36, compileSdk 37 (as bibliotecas
   AndroidX atuais exigem compilar contra a 37).
 - Kotlin 2.5, Jetpack Compose (Material 3), Gradle 9.9.3, AGP 9.5.3.
 - Módulos:
@@ -32,7 +32,7 @@ APK de depuração: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ```
 app/src/main/kotlin/app/elo/android/
-  Elo.kt                 raiz das dependências (criada no Application)
+  CapivaConnect.kt                 raiz das dependências (criada no Application)
   core/                  identidade local, certificado, aparelhos pareados, notificações, Downloads
   link/                  TLS, descoberta UDP e mDNS, servidor TCP, handshake, DeviceLink, payload
   device/                Device, DeviceRegistry (StateFlow dos aparelhos), pareamento
@@ -135,5 +135,5 @@ navegação, ícones arredondados, ícone adaptativo (dois elos) e splash screen
 - `OldTargetApi`: targetSdk 36 de propósito (a 37 traz a permissão `ACCESS_LOCAL_NETWORK`, que
   exigiria outro fluxo de permissão).
 - `TrustAllX509TrustManager`: aponta para dentro do jar do BouncyCastle, não para código do
-  Elo. O nosso `TrustManager` aceita qualquer certificado só antes do pareamento (TOFU, como o
+  CapivaConnect. O nosso `TrustManager` aceita qualquer certificado só antes do pareamento (TOFU, como o
   protocolo manda) e faz pinagem depois.

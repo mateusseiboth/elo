@@ -1,4 +1,4 @@
-//! `elo-gtk`: app GTK do Elo. Sem argumentos abre a janela principal; `--reply` abre a resposta
+//! `elo-gtk`: o app GTK. Sem argumentos abre a janela principal; `--reply` abre a resposta
 //! rápida de uma notificação; `--mirror` mostra a tela do celular lida da entrada padrão.
 
 mod client;
@@ -13,7 +13,7 @@ mod window;
 use adw::prelude::*;
 use gtk::gio;
 
-const APP_ID: &str = "app.elo.Elo";
+const APP_ID: &str = "br.com.capivapp.connect";
 
 type ModeStrategy = fn(&adw::Application, Vec<String>);
 

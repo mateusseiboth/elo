@@ -1,4 +1,4 @@
-//! API D-Bus `app.elo.Daemon` em `/app/elo/Daemon`, usada pelo app GTK e pela linha de comando.
+//! API D-Bus `br.com.capivapp.connect.Daemon` em `/br/com/capivapp/connect/Daemon`, usada pelo app GTK e pela linha de comando.
 //!
 //! Dados estruturados vão como JSON em texto: a interface muda com os plugins, e o JSON evita
 //! uma assinatura D-Bus nova a cada campo.
@@ -14,8 +14,8 @@ use crate::daemon::Daemon;
 use crate::events::DaemonEvent;
 use crate::network::Network;
 
-pub const BUS_NAME: &str = "app.elo.Daemon";
-pub const OBJECT_PATH: &str = "/app/elo/Daemon";
+pub const BUS_NAME: &str = "br.com.capivapp.connect.Daemon";
+pub const OBJECT_PATH: &str = "/br/com/capivapp/connect/Daemon";
 
 pub struct DaemonInterface {
     pub daemon: Arc<Daemon>,
@@ -26,7 +26,7 @@ fn to_fdo(error: &anyhow::Error) -> zbus::fdo::Error {
     zbus::fdo::Error::Failed(error.to_string())
 }
 
-#[interface(name = "app.elo.Daemon")]
+#[interface(name = "br.com.capivapp.connect.Daemon")]
 impl DaemonInterface {
     /// `{id, name, type}` deste computador.
     fn local_device(&self) -> String {

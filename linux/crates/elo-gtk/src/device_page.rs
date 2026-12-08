@@ -204,7 +204,7 @@ fn build_incoming_request(context: &PageContext, device: &Value) -> gtk::Widget 
 fn build_offline_page(context: &PageContext, device: &Value) -> gtk::Widget {
     let page = adw::StatusPage::builder()
         .title("Fora de alcance")
-        .description("Abra o Elo no aparelho e conecte os dois na mesma rede.")
+        .description("Abra o CapivaConnect no aparelho e conecte os dois na mesma rede.")
         .icon_name(find_device_icon(device["type"].as_str().unwrap_or_default()))
         .build();
     page.set_child(build_unpair_group(context, device).as_ref());

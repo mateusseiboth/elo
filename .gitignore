@@ -5,4 +5,4 @@ android/.kotlin/
 android/build/
 android/*/build/
 android/local.properties
-dist/
+/dist/

@@ -59,7 +59,7 @@ pub struct DesktopNotification {
 impl Default for DesktopNotification {
     fn default() -> DesktopNotification {
         DesktopNotification {
-            app_name: "Elo".into(),
+            app_name: "CapivaConnect".into(),
             summary: String::new(),
             body: String::new(),
             icon: "phone".into(),
@@ -123,7 +123,7 @@ impl Notifier {
         };
         let mut hints: HashMap<&str, Variant<'_>> = HashMap::new();
         hints.insert("urgency", Variant::U8(urgency));
-        hints.insert("desktop-entry", Variant::from("app.elo.Elo"));
+        hints.insert("desktop-entry", Variant::from("br.com.capivapp.connect"));
         if notification.transient {
             hints.insert("transient", Variant::Bool(true));
         }

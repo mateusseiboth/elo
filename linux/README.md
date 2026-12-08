@@ -1,17 +1,17 @@
-# Elo no Linux
+# CapivaConnect no Linux
 
 | Crate | Binário | O que é |
 |---|---|---|
 | `elo-protocol` | | Pacote, identidade e pareamento do KDE Connect v8 (sem IO) |
 | `elo-link` | | Certificado, TLS (rustls), descoberta UDP, handshake e payload |
-| `elo-daemon` | `elod` | O serviço: aparelhos, pareamento, plugins e a API D-Bus `app.elo.Daemon` |
+| `elo-daemon` | `elod` | O serviço: aparelhos, pareamento, plugins e a API D-Bus `br.com.capivapp.connect.Daemon` |
 | `elo-gtk` | `elo-gtk` | O app (GTK4 + libadwaita); também a janela de resposta rápida e o espelhamento |
 | `elo-cli` | `elo` | Linha de comando, para scripts e para o Nautilus |
 
-`gnome-extension/` tem a extensão do Elo (`elo-clipboard@elo.app`), em três partes:
+`gnome-extension/` tem a extensão do CapivaConnect (`connect@capivapp.com.br`), em três partes:
 
 - `clipboard.js`: o GNOME não deixa programas em segundo plano observarem a área de transferência no
-  Wayland; a extensão faz essa ponte pelo D-Bus (`app.elo.Clipboard`), com texto, imagem e arquivos
+  Wayland; a extensão faz essa ponte pelo D-Bus (`br.com.capivapp.connect.Clipboard`), com texto, imagem e arquivos
   copiados no Nautilus. Sem ela (KDE, Sway, Hyprland), o `elod` usa o `wl-paste --watch`, só texto.
 - `indicator.js`: o celular no topo da tela, com bateria, sinal, o que está tocando, notificações e
   ações rápidas.
@@ -41,7 +41,7 @@ do Nautilus e a extensão do GNOME Shell.
 
 ## Uso
 
-- **App**: "Elo" no menu de aplicativos. `elo-gtk --device <id> --open gallery|messages` abre direto.
+- **App**: "CapivaConnect" no menu de aplicativos. `elo-gtk --device <id> --open gallery|messages` abre direto.
 - **Nautilus**: botão direito, Scripts, Enviar para o celular.
 - **Linha de comando**:
 
@@ -77,7 +77,7 @@ Log: `ELO_LOG=debug elod`, ou `journalctl --user -u elod`.
 
 ## API D-Bus
 
-`app.elo.Daemon` em `/app/elo/Daemon`. Dados estruturados vão em JSON:
+`br.com.capivapp.connect.Daemon` em `/br/com/capivapp/connect/Daemon`. Dados estruturados vão em JSON:
 
 | Método | |
 |---|---|

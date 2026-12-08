@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=CapivaConnect
+GenericName=Integração com o celular
+Comment=Use o celular e o computador como um só
+Exec=elo-gtk
+Icon=br.com.capivapp.connect
+Terminal=false
+Categories=Utility;GTK;
+Keywords=celular;telefone;android;kde connect;compartilhar;área de transferência;galeria;sms;
+StartupNotify=true
+DBusActivatable=false

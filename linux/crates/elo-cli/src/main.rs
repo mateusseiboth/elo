@@ -28,7 +28,13 @@ impl Daemon {
     fn connect() -> zbus::Result<Daemon> {
         zbus::block_on(async {
             let bus = zbus::Connection::session().await?;
-            let proxy = zbus::Proxy::new(&bus, "app.elo.Daemon", "/app/elo/Daemon", "app.elo.Daemon").await?;
+            let proxy = zbus::Proxy::new(
+                &bus,
+                "br.com.capivapp.connect.Daemon",
+                "/br/com/capivapp/connect/Daemon",
+                "br.com.capivapp.connect.Daemon",
+            )
+            .await?;
             Ok(Daemon { proxy })
         })
     }
@@ -136,7 +142,8 @@ fn resolve_action(command: &str, args: &[String]) -> Result<(String, Value), Str
 }
 
 fn run(args: Vec<String>) -> Result<(), String> {
-    let daemon = Daemon::connect().map_err(|_| "O Elo não está rodando. Inicie com: systemctl --user start elod".to_owned())?;
+    let daemon =
+        Daemon::connect().map_err(|_| "O CapivaConnect não está rodando. Inicie com: systemctl --user start elod".to_owned())?;
     let (wanted, rest) = split_device_flag(args);
     let Some((command, command_args)) = rest.split_first() else {
         return Err(USAGE.into());

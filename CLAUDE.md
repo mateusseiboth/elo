@@ -1,4 +1,4 @@
-# Elo: instruções do projeto
+# CapivaConnect: instruções do projeto
 
 Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo KDE Connect v8.
 
@@ -9,7 +9,7 @@ Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo 
 - `linux/`: workspace Rust.
   - `elo-protocol`: pacote, identidade, pareamento (sem IO).
   - `elo-link`: certificado, TLS (rustls), descoberta UDP, handshake, payload.
-  - `elo-daemon`: `elod`, plugins e API D-Bus `app.elo.Daemon`.
+  - `elo-daemon`: `elod`, plugins e API D-Bus `br.com.capivapp.connect.Daemon`.
   - `elo-gtk`: app GTK4/libadwaita que fala com o daemon pelo D-Bus.
 - `android/`: Kotlin + Jetpack Compose. `:protocol` (JVM puro, espelho do `elo-protocol`) e `:app`.
 
@@ -45,7 +45,7 @@ Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo 
 - Nunca `pkill -f` com texto que apareça na própria linha de comando do shell: ele mata o shell.
   E nunca `pkill -x elod` durante testes: derruba também o serviço real do dono. Encerre só os de
   teste pelo executável (`readlink /proc/<pid>/exe` terminando em `target/debug/elod`).
-- O GNOME 51 só carrega provedores de busca de diretórios de sistema; por isso a busca do Elo é
+- O GNOME 51 só carrega provedores de busca de diretórios de sistema; por isso a busca do CapivaConnect é
   registrada pela extensão. Para testar a extensão sem mexer na sessão: `gnome-shell --headless
   --virtual-monitor 1280x800` em `dbus-run-session`, com `GSETTINGS_BACKEND=keyfile`,
   `XDG_CONFIG_HOME`/`XDG_DATA_HOME` próprios e `XDG_RUNTIME_DIR` curto (socket ≤ 108 bytes).

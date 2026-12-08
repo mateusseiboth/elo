@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
-    <string name="app_name">Elo</string>
+    <string name="app_name">CapivaConnect</string>
 
     <!-- Ações -->
     <string name="action_accept">Aceitar</string>
@@ -45,7 +45,7 @@
     <!-- Lista de aparelhos -->
     <string name="devices_nearby">Por perto</string>
     <string name="devices_empty_title">Nenhum aparelho encontrado</string>
-    <string name="devices_empty_text">Abra o Elo ou o KDE Connect no computador, na mesma rede Wi-Fi.</string>
+    <string name="devices_empty_text">Abra o CapivaConnect ou o KDE Connect no computador, na mesma rede Wi-Fi.</string>
     <string name="status_available">Disponível para parear</string>
     <string name="status_connected">Conectado</string>
     <string name="status_out_of_reach">Fora de alcance</string>
@@ -82,9 +82,9 @@
 
     <!-- Permissões -->
     <string name="permission_title">Permissão</string>
-    <string name="permission_notifications">O Elo avisa por notificação sobre pareamentos e arquivos recebidos.</string>
-    <string name="permission_notification_access">Para mostrar as notificações deste celular no PC, ative o Elo na próxima tela.</string>
-    <string name="permission_media_access">Para controlar pelo PC as músicas e vídeos deste celular, ative o Elo na próxima tela.</string>
+    <string name="permission_notifications">O CapivaConnect avisa por notificação sobre pareamentos e arquivos recebidos.</string>
+    <string name="permission_notification_access">Para mostrar as notificações deste celular no PC, ative o CapivaConnect na próxima tela.</string>
+    <string name="permission_media_access">Para controlar pelo PC as músicas e vídeos deste celular, ative o CapivaConnect na próxima tela.</string>
     <string name="permission_sms">Para ler e enviar SMS pelo PC, permita o acesso às mensagens e aos contatos.</string>
     <string name="permission_calls">Para avisar o PC das chamadas, com o nome de quem liga, e atender por lá, permita o acesso ao telefone e aos contatos.</string>
     <string name="permission_gallery">Para o PC ver suas fotos e vídeos, permita o acesso à galeria.</string>
@@ -130,7 +130,7 @@
         <item quantity="other">%1$d arquivos recebidos de \"%2$s\"</item>
     </plurals>
     <string name="share_failed">Falha ao receber de \"%1$s\". Peça para enviar de novo.</string>
-    <string name="share_saved_in">Salvo em Downloads/Elo</string>
+    <string name="share_saved_in">Salvo em Downloads/CapivaConnect</string>
     <string name="share_url_title">Link de \"%1$s\"</string>
     <string name="share_text_title">Texto de \"%1$s\" copiado</string>
     <string name="share_target_label">Enviar para o PC</string>
@@ -156,7 +156,7 @@
     <string name="gallery_all">Tudo</string>
     <string name="gallery_empty">Nenhuma foto por aqui.</string>
     <string name="gallery_downloading">Baixando</string>
-    <string name="gallery_downloaded">%1$s salvo em Downloads/Elo</string>
+    <string name="gallery_downloaded">%1$s salvo em Downloads/CapivaConnect</string>
     <string name="gallery_download_failed">Não deu para baixar de \"%1$s\". Tente de novo.</string>
 
     <!-- Touchpad -->
@@ -239,12 +239,12 @@
     <string name="screen_request_text">Toque para permitir o espelhamento.</string>
     <string name="screen_streaming_title">Tela espelhada no PC</string>
     <string name="screen_streaming_text">Transmitindo para "%1$s"</string>
-    <string name="screen_input_hint">Para controlar pelo PC, ative o Elo em Acessibilidade.</string>
+    <string name="screen_input_hint">Para controlar pelo PC, ative o CapivaConnect em Acessibilidade.</string>
     <string name="accessibility_description">Deixa o PC tocar e digitar neste celular durante o espelhamento.</string>
     <string name="gate_screen_control">Controle da tela pelo PC</string>
-    <string name="permission_screen_control">Para o PC tocar e digitar na tela espelhada, ative o Elo na próxima tela.</string>
+    <string name="permission_screen_control">Para o PC tocar e digitar na tela espelhada, ative o CapivaConnect na próxima tela.</string>
     <string name="settings_service_notification">Notificação do serviço</string>
-    <string name="settings_service_notification_description">Desative para escondê-la. O Elo continua conectado ao computador.</string>
+    <string name="settings_service_notification_description">Desative para escondê-la. O CapivaConnect continua conectado ao computador.</string>
     <string name="action_disable">Desativar</string>
     <string name="share_copy_label">Copiar no computador</string>
     <string name="clipboard_copied_pc">Copiado no computador</string>

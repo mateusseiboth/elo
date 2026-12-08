@@ -109,7 +109,7 @@ async fn post_desktop_notification(
     }
     let title = packet.body_str("title").unwrap_or_default().to_owned();
     let notification = DesktopNotification {
-        app_name: packet.body_str("appName").unwrap_or("Elo").to_owned(),
+        app_name: packet.body_str("appName").unwrap_or("CapivaConnect").to_owned(),
         summary: title.clone(),
         body: packet.body_str("text").unwrap_or_default().to_owned(),
         icon,
