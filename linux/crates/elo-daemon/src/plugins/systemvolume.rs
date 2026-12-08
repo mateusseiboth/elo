@@ -12,6 +12,19 @@ const MAX_VOLUME: i64 = 65536;
 
 pub struct SystemVolume;
 
+/// Nome legível da saída. Alguns drivers informam o texto "(null)" como descrição: aí vale o
+/// apelido do nó ou o nome do aparelho.
+fn describe_sink(sink: &Value) -> String {
+    let properties = &sink["properties"];
+    let candidates = [&sink["description"], &properties["node.nick"], &properties["device.description"], &sink["name"]];
+    candidates
+        .iter()
+        .filter_map(|value| value.as_str())
+        .find(|text| !text.is_empty() && *text != "(null)")
+        .unwrap_or("Saída de áudio")
+        .to_owned()
+}
+
 async fn read_sinks() -> Vec<Value> {
     let default_sink = run_program("pactl", &["get-default-sink"]).await.unwrap_or_default().trim().to_owned();
     let listed = run_program("pactl", &["-f", "json", "list", "sinks"]).await.unwrap_or_default();
@@ -26,7 +39,7 @@ async fn read_sinks() -> Vec<Value> {
                 .unwrap_or(0);
             json!({
                 "name": name,
-                "description": sink["description"].as_str().unwrap_or(name),
+                "description": describe_sink(sink),
                 "muted": sink["mute"].as_bool().unwrap_or(false),
                 "volume": volume,
                 "maxVolume": MAX_VOLUME,

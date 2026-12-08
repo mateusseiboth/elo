@@ -4,7 +4,7 @@ Textos prontos para os formulários. Quem envia é o desenvolvedor: confira ante
 
 ## Política de privacidade
 
-https://github.com/mateusseiboth/elo/blob/main/docs/privacidade.md
+https://capivapp.com.br/privacidade/
 
 ## Anúncios
 
