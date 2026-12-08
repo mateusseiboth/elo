@@ -58,6 +58,28 @@ impl Sms {
         Value::Array(latest)
     }
 
+    /// Resumo leve para o app e a busca do GNOME: a última mensagem de cada conversa.
+    fn summarize_conversations(&self, device_id: &str) -> Value {
+        const MAX_THREADS: usize = 60;
+        const MAX_PREVIEW: usize = 90;
+        let summary: Vec<Value> = self
+            .list_conversations(device_id)
+            .as_array()
+            .into_iter()
+            .flatten()
+            .take(MAX_THREADS)
+            .map(|message| {
+                json!({
+                    "threadId": message["thread_id"],
+                    "address": message["addresses"][0]["address"],
+                    "body": message["body"].as_str().unwrap_or_default().chars().take(MAX_PREVIEW).collect::<String>(),
+                    "date": message["date"],
+                })
+            })
+            .collect();
+        Value::Array(summary)
+    }
+
     fn list_messages(&self, device_id: &str, thread_id: i64) -> Value {
         let Ok(threads) = self.threads.lock() else {
             return json!([]);
@@ -136,6 +158,11 @@ impl Plugin for Sms {
         &["conversations", "conversation", "send", "attachment"]
     }
 
+    /// Pede a última mensagem de cada conversa: alimenta o app e a busca do GNOME.
+    fn on_connected(self: Arc<Self>, device: &DeviceHandle) {
+        device.send(Packet::new(types::SMS_REQUEST_CONVERSATIONS, json!({})));
+    }
+
     fn on_disconnected(self: Arc<Self>, device: &DeviceHandle) {
         if let Ok(mut threads) = self.threads.lock() {
             threads.remove(&device.id);
@@ -150,6 +177,7 @@ impl Plugin for Sms {
         }
         let messages = packet.body.get("messages").and_then(Value::as_array).cloned().unwrap_or_default();
         let threads = self.merge(&device.id, &messages);
+        device.set_status("conversations", self.summarize_conversations(&device.id));
         device.resolve("sms.messages", packet);
         device.notice("sms.updated", json!({ "threadIds": threads }));
     }

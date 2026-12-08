@@ -42,6 +42,23 @@ fn format_time(millis: i64) -> String {
         .map_or_default(|text| text.to_string())
 }
 
+/// Abre direto uma conversa (a busca do GNOME usa `--open messages --thread N`).
+pub fn open_thread(context: &PageContext, thread_id: i64) {
+    let context = Rc::new(context.clone());
+    glib::spawn_future_local(async move {
+        let device = context.state.client.device(&context.device_id).await.unwrap_or_default();
+        let conversation = device["status"]["conversations"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|item| item["threadId"] == thread_id)
+            .cloned();
+        let address = conversation.map_or_default(|item| item["address"].as_str().unwrap_or_default().to_owned());
+        let name = find_contact_name(&context, &address).await;
+        open_conversation(&context, thread_id, &address, &name);
+    });
+}
+
 pub fn open(context: &PageContext) {
     let list = gtk::ListBox::builder()
         .css_classes(["boxed-list"])
@@ -124,7 +141,15 @@ fn open_conversation(context: &Rc<PageContext>, thread_id: i64, address: &str, n
     composer.append(&entry);
     composer.append(&send);
     let view = adw::ToolbarView::new();
-    view.add_top_bar(&adw::HeaderBar::builder().title_widget(&adw::WindowTitle::new(name, address)).build());
+    let header = adw::HeaderBar::builder().title_widget(&adw::WindowTitle::new(name, address)).build();
+    let call = gtk::Button::builder().icon_name("call-start-symbolic").tooltip_text("Ligar pelo celular").build();
+    let call_context = context.clone();
+    let call_number = address.to_owned();
+    call.connect_clicked(move |_| {
+        call_context.invoke("telephony.call", json!({ "number": call_number }), Some("Ligando pelo celular"));
+    });
+    header.pack_end(&call);
+    view.add_top_bar(&header);
     view.add_bottom_bar(&composer);
     view.set_content(Some(&scroller));
     context.state.navigation.push(&adw::NavigationPage::new(&view, name));

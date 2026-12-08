@@ -1,7 +1,13 @@
 {
   "uuid": "elo-clipboard@elo.app",
-  "name": "Elo: área de transferência",
-  "description": "Deixa o Elo sincronizar a área de transferência com o celular.",
-  "shell-version": ["47", "48", "49", "50", "51"],
+  "name": "Elo",
+  "description": "Celular no topo da tela, busca de contatos e conversas na Visão Geral e área de transferência com o celular.",
+  "shell-version": [
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
   "url": "https://github.com/mateusseiboth/elo"
 }

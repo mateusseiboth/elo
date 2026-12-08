@@ -143,7 +143,7 @@ impl Plugin for Telephony {
     }
 
     fn actions(&self) -> &'static [&'static str] {
-        &["mute", "answer", "reject", "hangup"]
+        &["mute", "answer", "reject", "hangup", "call"]
     }
 
     fn on_packet(self: Arc<Self>, device: &DeviceHandle, packet: Packet) {
@@ -160,9 +160,14 @@ impl Plugin for Telephony {
         }
     }
 
-    fn invoke(self: Arc<Self>, device: DeviceHandle, action: &str, _args: Value) -> ActionResult {
+    fn invoke(self: Arc<Self>, device: DeviceHandle, action: &str, args: Value) -> ActionResult {
         let action = action.to_owned();
         Box::pin(async move {
+            if action == "call" {
+                let number = super::require_str(&args, "number")?;
+                let packet = Packet::new(types::ELO_TELEPHONY_ACTION, json!({ "action": "call", "number": number }));
+                return Ok(json!({ "sent": device.send(packet) }));
+            }
             send_call_action(&device, &action);
             Ok(json!({ "sent": true }))
         })

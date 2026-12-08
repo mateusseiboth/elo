@@ -19,17 +19,18 @@ Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConne
 | Função | Celular → computador | Computador → celular |
 |---|---|---|
 | Mídia | Players do celular viram players MPRIS: aparecem no GNOME e respondem às teclas de mídia | Controle dos players do computador, com capa |
-| Área de transferência | Copiou, colou do outro lado | Igual |
+| Área de transferência | Texto, imagem e arquivo: copiou, colou do outro lado ("Copiar no computador" no menu de compartilhar) | Igual: imagem copiada vira anexo ao colar no WhatsApp |
 | Compartilhar | Arquivos, links e texto pelo menu de compartilhar | Arquivos, links e texto (Nautilus, app, `elo send`) |
 | Galeria | Navegar nas fotos do celular com miniaturas; foto nova avisa e abre na hora | O celular navega em `~/Imagens` e `~/Vídeos` |
 | Notificações | Espelhadas, com ações, resposta rápida e dispensa sincronizada | Opcional (desligado por padrão) |
 | SMS | Conversas, leitura e envio pelo computador | |
-| Chamadas | Aviso com atender, recusar e silenciar; a música do computador pausa | |
+| Chamadas | Aviso com atender, recusar e silenciar; a música do computador pausa | "Ligar" pela busca do GNOME ou pela conversa: o celular disca |
 | Handoff | Sugestão "continuar no computador" | Sugestão "continuar no celular" |
 | Webcam | Câmera do celular como câmera do PipeWire | |
 | Tela | Espelhar e controlar o celular com mouse e teclado | |
 | Touchpad e teclado | | Celular controla o computador |
 | Encontrar | Faz o computador tocar | Faz o celular tocar alto |
+| GNOME | Celular no topo da tela (bateria, sinal, o que toca, notificações, ações rápidas) e contatos e conversas na busca da Visão Geral | |
 | Mais | Bateria, sinal da operadora, contatos | Bateria, volume, bloquear, comandos |
 
 ## Estrutura

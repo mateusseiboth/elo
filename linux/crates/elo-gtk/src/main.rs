@@ -49,7 +49,7 @@ fn main() -> gtk::glib::ExitCode {
         let rest = args.iter().skip(1).cloned().collect();
         match mode {
             Some(show) => show(app, rest),
-            None => window::show(app, read_arg(&args, "--device"), read_arg(&args, "--open")),
+            None => window::show(app, read_arg(&args, "--device"), read_arg(&args, "--open"), read_arg(&args, "--thread")),
         }
     });
     app.run_with_args::<&str>(&[])

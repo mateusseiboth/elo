@@ -78,6 +78,19 @@ PipeWire, que navegadores e apps de vídeo enxergam sem módulo de kernel.
 Na galeria, `kdeconnect.elo.gallery.thumbnail` **sem payload** e com `missing: true` quer dizer que não
 há miniatura para o item (vídeo sem prévia, arquivo ilegível): o pedido não fica pendurado.
 
+### Área de transferência com arquivos e imagens: `kdeconnect.elo.clipboard.file`
+
+Complementa o `kdeconnect.clipboard` da base, que só leva texto. Copiou uma imagem ou um arquivo
+num aparelho, ele chega na área de transferência do outro: colar no WhatsApp anexa a foto, colar no
+Nautilus cola o arquivo.
+
+`{filename, mime}` com payload. Quem recebe guarda o arquivo numa pasta própria e põe na área de
+transferência: no Linux, imagem como imagem e outros arquivos como arquivo copiado (`x-special/gnome-copied-files`);
+no Android, um `content://` do app, que os apps que aceitam colar imagem anexam.
+
+Limite de 50 MB: acima disso, use o compartilhamento normal.
+
 ### Chamadas: `kdeconnect.elo.telephony.action`
 
-Complementa o `kdeconnect.telephony` da base: `{action: "answer" | "reject" | "hangup"}`.
+Complementa o `kdeconnect.telephony` da base: `{action: "answer" | "reject" | "hangup"}`, ou
+`{action: "call", number}` para o celular discar (o "Ligar" da busca do GNOME e das mensagens).

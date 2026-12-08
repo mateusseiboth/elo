@@ -8,9 +8,18 @@
 | `elo-gtk` | `elo-gtk` | O app (GTK4 + libadwaita); também a janela de resposta rápida e o espelhamento |
 | `elo-cli` | `elo` | Linha de comando, para scripts e para o Nautilus |
 
-`gnome-extension/` tem a extensão `elo-clipboard@elo.app`: o GNOME não deixa programas em segundo
-plano observarem a área de transferência no Wayland, e a extensão faz essa ponte pelo D-Bus. Sem
-ela (KDE, Sway, Hyprland), o `elod` usa o `wl-paste --watch`.
+`gnome-extension/` tem a extensão do Elo (`elo-clipboard@elo.app`), em três partes:
+
+- `clipboard.js`: o GNOME não deixa programas em segundo plano observarem a área de transferência no
+  Wayland; a extensão faz essa ponte pelo D-Bus (`app.elo.Clipboard`), com texto, imagem e arquivos
+  copiados no Nautilus. Sem ela (KDE, Sway, Hyprland), o `elod` usa o `wl-paste --watch`, só texto.
+- `indicator.js`: o celular no topo da tela, com bateria, sinal, o que está tocando, notificações e
+  ações rápidas.
+- `search.js`: contatos ("Ligar para Ana"), conversas de SMS e ações do celular na busca da Visão
+  Geral. O GNOME 51 só lê provedores de busca de diretórios de sistema, então a extensão registra o
+  dela direto (API interna, protegida: se mudar, só a busca some).
+
+Depois de instalar, saia e entre na sessão uma vez para o GNOME carregar a extensão.
 
 ## Compilar
 

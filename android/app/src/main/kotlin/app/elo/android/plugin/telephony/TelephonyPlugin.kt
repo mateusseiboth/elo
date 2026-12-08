@@ -2,6 +2,8 @@ package app.elo.android.plugin.telephony
 
 import app.elo.android.core.runQuietly
 import android.Manifest
+import android.os.Bundle
+import android.net.Uri
 import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -38,11 +40,12 @@ class TelephonyPlugin(private val context: Context) : Plugin() {
         Manifest.permission.READ_CALL_LOG,
         Manifest.permission.READ_CONTACTS,
         Manifest.permission.ANSWER_PHONE_CALLS,
+        Manifest.permission.CALL_PHONE,
     )
     override val outgoingTypes = setOf(PacketTypes.TELEPHONY)
     override val handlers = mapOf(
         PacketTypes.TELEPHONY_REQUEST_MUTE to PacketHandler { _, _, _ -> muteRinger() },
-        PacketTypes.ELO_TELEPHONY_ACTION to PacketHandler { _, packet, _ -> onCallAction(packet.string("action")) },
+        PacketTypes.ELO_TELEPHONY_ACTION to PacketHandler { _, packet, _ -> onCallAction(packet) },
     )
 
     @Volatile private var last: CallEvent? = null
@@ -133,16 +136,27 @@ class TelephonyPlugin(private val context: Context) : Plugin() {
         muted = false
     }
 
-    private val callActions: Map<String, (TelecomManager) -> Unit> = mapOf(
-        "answer" to { telecom -> answer(telecom) },
-        "reject" to { telecom -> endCall(telecom) },
-        "hangup" to { telecom -> endCall(telecom) },
+    /** Cada ação com a permissão que ela exige. */
+    private class CallAction(val permission: String, val run: (TelecomManager, Packet) -> Unit)
+
+    private val callActions: Map<String, CallAction> = mapOf(
+        "answer" to CallAction(Manifest.permission.ANSWER_PHONE_CALLS) { telecom, _ -> answer(telecom) },
+        "reject" to CallAction(Manifest.permission.ANSWER_PHONE_CALLS) { telecom, _ -> endCall(telecom) },
+        "hangup" to CallAction(Manifest.permission.ANSWER_PHONE_CALLS) { telecom, _ -> endCall(telecom) },
+        "call" to CallAction(Manifest.permission.CALL_PHONE) { telecom, packet -> placeCall(telecom, packet.string("number")) },
     )
 
-    private fun onCallAction(action: String?) {
-        if (!hasPermission(Manifest.permission.ANSWER_PHONE_CALLS)) return
-        val telecom = context.getSystemService(TelecomManager::class.java)
-        callActions[action]?.invoke(telecom)
+    private fun onCallAction(packet: Packet) {
+        val action = callActions[packet.string("action")] ?: return
+        if (!hasPermission(action.permission)) return
+        action.run(context.getSystemService(TelecomManager::class.java), packet)
+    }
+
+    /** "Ligar" no computador: o celular disca e a ligação segue nele. */
+    @SuppressLint("MissingPermission")
+    private fun placeCall(telecom: TelecomManager, number: String?) {
+        val digits = number?.filter { it.isDigit() || it == '+' }?.takeIf { it.isNotEmpty() } ?: return
+        runCatching { telecom.placeCall(Uri.fromParts("tel", digits, null), Bundle()) }.onFailure { Log.w(TAG, "ligar falhou", it) }
     }
 
     @SuppressLint("MissingPermission")

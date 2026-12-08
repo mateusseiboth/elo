@@ -28,7 +28,12 @@ type SectionOpener = fn(&crate::device_page::PageContext);
 /// Seções que `--open` sabe abrir.
 const SECTIONS: [(&str, SectionOpener); 2] = [("gallery", crate::gallery::open), ("messages", crate::messages::open)];
 
-pub fn show(app: &adw::Application, initial_device: Option<String>, initial_section: Option<String>) {
+pub fn show(
+    app: &adw::Application,
+    initial_device: Option<String>,
+    initial_section: Option<String>,
+    initial_thread: Option<String>,
+) {
     if let Some(window) = app.active_window() {
         window.present();
         return;
@@ -54,9 +59,14 @@ pub fn show(app: &adw::Application, initial_device: Option<String>, initial_sect
             return;
         };
         select_device(&state, &device_id);
+        let context = crate::device_page::PageContext { state: state.clone(), device_id };
+        if let Some(thread_id) = initial_thread.and_then(|thread| thread.parse::<i64>().ok()) {
+            crate::messages::open_thread(&context, thread_id);
+            return;
+        }
         let section = SECTIONS.iter().find(|(name, _)| initial_section.as_deref() == Some(*name));
         if let Some((_, open)) = section {
-            open(&crate::device_page::PageContext { state: state.clone(), device_id });
+            open(&context);
         }
     });
 }
@@ -83,7 +93,7 @@ fn build_offline_page(window: &adw::ApplicationWindow) -> gtk::Widget {
         glib::timeout_add_seconds_local_once(2, move || {
             if let Some(app) = window.application().and_downcast::<adw::Application>() {
                 window.close();
-                show(&app, None, None);
+                show(&app, None, None, None);
             }
         });
     });

@@ -52,6 +52,7 @@ pub const ELO_SCREEN: &str = "kdeconnect.elo.screen";
 pub const ELO_SCREEN_REQUEST: &str = "kdeconnect.elo.screen.request";
 pub const ELO_SCREEN_INPUT: &str = "kdeconnect.elo.screen.input";
 pub const ELO_TELEPHONY_ACTION: &str = "kdeconnect.elo.telephony.action";
+pub const ELO_CLIPBOARD_FILE: &str = "kdeconnect.elo.clipboard.file";
 
 pub const CONTACTS_REQUEST_ALL: &str = "kdeconnect.contacts.request_all_uids_timestamps";
 pub const CONTACTS_REQUEST_VCARDS: &str = "kdeconnect.contacts.request_vcards_by_uid";

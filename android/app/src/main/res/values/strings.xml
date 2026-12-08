@@ -246,4 +246,7 @@
     <string name="settings_service_notification">Notificação do serviço</string>
     <string name="settings_service_notification_description">Desative para escondê-la. O Elo continua conectado ao computador.</string>
     <string name="action_disable">Desativar</string>
+    <string name="share_copy_label">Copiar no computador</string>
+    <string name="clipboard_copied_pc">Copiado no computador</string>
+    <string name="clipboard_copy_failed">Não deu para copiar. Confira se o computador está conectado.</string>
 </resources>

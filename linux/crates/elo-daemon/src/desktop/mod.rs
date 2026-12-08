@@ -5,7 +5,7 @@ mod notifier;
 
 use std::sync::Arc;
 
-pub use clipboard::ClipboardAccess;
+pub use clipboard::{ClipboardAccess, ClipboardEvent};
 pub use notifier::{CLOSED_BY_USER, DesktopNotification, Notifier, Urgency};
 
 use crate::daemon::Daemon;
