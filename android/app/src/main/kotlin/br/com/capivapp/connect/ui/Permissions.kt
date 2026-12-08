@@ -66,7 +66,13 @@ fun rememberPermissionRequest(permissions: List<String>, explanation: Int, onGra
 
 /** Acesso especial que só se concede nas Configurações (ex.: ler notificações). */
 @Composable
-fun rememberSettingsAccess(isGranted: (Context) -> Boolean, settingsAction: String, explanation: Int): PermissionState {
+fun rememberSettingsAccess(
+    isGranted: (Context) -> Boolean,
+    settingsAction: String,
+    explanation: Int,
+    title: Int = R.string.permission_title,
+    confirm: Int = R.string.action_continue,
+): PermissionState {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(isGranted(context)) }
     var showExplanation by remember { mutableStateOf(false) }
@@ -77,6 +83,8 @@ fun rememberSettingsAccess(isGranted: (Context) -> Boolean, settingsAction: Stri
     if (showExplanation) {
         ExplanationDialog(
             text = stringResource(explanation),
+            title = title,
+            confirm = confirm,
             onConfirm = {
                 showExplanation = false
                 runQuietly { context.startActivity(Intent(settingsAction).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -88,12 +96,18 @@ fun rememberSettingsAccess(isGranted: (Context) -> Boolean, settingsAction: Stri
 }
 
 @Composable
-private fun ExplanationDialog(text: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun ExplanationDialog(
+    text: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    title: Int = R.string.permission_title,
+    confirm: Int = R.string.action_continue,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.permission_title)) },
+        title = { Text(stringResource(title)) },
         text = { Text(text) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.action_continue)) } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(confirm)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_not_now)) } },
     )
 }

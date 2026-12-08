@@ -62,7 +62,15 @@ private val gates = listOf(
         rememberPermissionRequest(mediaPermissions, R.string.permission_gallery)
     },
     Gate("screen", R.string.gate_screen_control, { it.canSend(PacketTypes.ELO_SCREEN_REQUEST) }) {
-        rememberSettingsAccess(EloAccessibilityService::isEnabled, Settings.ACTION_ACCESSIBILITY_SETTINGS, R.string.permission_screen_control)
+        // Divulgação em destaque exigida pela Play para serviço de acessibilidade que não é ferramenta de
+        // acessibilidade: diz o que o serviço acessa, para quê, e pede aceite explícito.
+        rememberSettingsAccess(
+            EloAccessibilityService::isEnabled,
+            Settings.ACTION_ACCESSIBILITY_SETTINGS,
+            R.string.permission_screen_control,
+            title = R.string.gate_screen_control,
+            confirm = R.string.action_accept,
+        )
     },
     Gate("connectivity_report", R.string.gate_signal, { it.canReceive(PacketTypes.CONNECTIVITY_REPORT) }) {
         rememberPermissionRequest(listOf(Manifest.permission.READ_PHONE_STATE), R.string.permission_signal)

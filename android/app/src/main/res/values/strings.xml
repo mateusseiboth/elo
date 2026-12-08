@@ -242,7 +242,7 @@
     <string name="screen_input_hint">Para controlar pelo PC, ative o CapivaConnect em Acessibilidade.</string>
     <string name="accessibility_description">Deixa o PC tocar e digitar neste celular durante o espelhamento.</string>
     <string name="gate_screen_control">Controle da tela pelo PC</string>
-    <string name="permission_screen_control">Para o PC tocar e digitar na tela espelhada, ative o CapivaConnect na próxima tela.</string>
+    <string name="permission_screen_control">O CapivaConnect usa o serviço de acessibilidade do Android para o computador pareado tocar, deslizar e digitar neste celular enquanto você espelha a tela.\n\nEle só localiza o campo de texto em foco para digitar nele. Nada do que aparece na tela é guardado ou enviado por ele.\n\nPara aceitar, ative o CapivaConnect na próxima tela.</string>
     <string name="settings_service_notification">Notificação do serviço</string>
     <string name="settings_service_notification_description">Desative para escondê-la. O CapivaConnect continua conectado ao computador.</string>
     <string name="action_disable">Desativar</string>
