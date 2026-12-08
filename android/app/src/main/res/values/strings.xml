@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <string name="app_name">Elo</string>
+
+    <!-- Ações -->
+    <string name="action_accept">Aceitar</string>
+    <string name="action_allow">Permitir</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_download">Baixar</string>
+    <string name="action_more">Mais opções</string>
+    <string name="action_not_now">Agora não</string>
+    <string name="action_open_commands">Ver comandos</string>
+    <string name="action_open_controls">Abrir controles</string>
+    <string name="action_open_gallery">Ver fotos do PC</string>
+    <string name="action_open_volume">Ajustar volume</string>
+    <string name="action_pair">Parear</string>
+    <string name="action_ping">Enviar ping</string>
+    <string name="action_refresh">Procurar aparelhos</string>
+    <string name="action_reject">Recusar</string>
+    <string name="action_reply">Responder</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_search_again">Procurar de novo</string>
+    <string name="quick_clipboard">Copiar no PC</string>
+    <string name="quick_ring">Tocar</string>
+    <string name="ring_sent">O PC vai tocar</string>
+    <string name="action_send_files">Enviar arquivo</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_unpair">Desparear</string>
+
+    <!-- Canais de notificação -->
+    <string name="channel_service">Conexão em segundo plano</string>
+    <string name="channel_pairing">Pedidos de pareamento</string>
+    <string name="channel_transfers">Arquivos e links</string>
+    <string name="channel_messages">Avisos</string>
+    <string name="channel_pc_notifications">Notificações do PC</string>
+    <string name="channel_find_my_phone">Encontrar o celular</string>
+    <string name="channel_media">Mídia do PC</string>
+    <string name="channel_requests">Pedidos do PC</string>
+
+    <!-- Serviço -->
+
+    <!-- Lista de aparelhos -->
+    <string name="devices_nearby">Por perto</string>
+    <string name="devices_empty_title">Nenhum aparelho encontrado</string>
+    <string name="devices_empty_text">Abra o Elo ou o KDE Connect no computador, na mesma rede Wi-Fi.</string>
+    <string name="status_available">Disponível para parear</string>
+    <string name="status_connected">Conectado</string>
+    <string name="status_out_of_reach">Fora de alcance</string>
+    <string name="status_pairing">Pareando</string>
+    <string name="status_wants_to_pair">Quer parear</string>
+    <string name="device_gone">Este aparelho não está mais por perto.</string>
+    <string name="device_out_of_reach">Fora de alcance. Ligue o computador na mesma rede Wi-Fi.</string>
+    <string name="banner_notifications">Permita as notificações para ver pedidos de pareamento e arquivos recebidos.</string>
+
+    <!-- Pareamento -->
+    <string name="pair_card_title">Parear</string>
+    <string name="pair_card_text">Pareie para trocar arquivos, mídia e notificações com este aparelho.</string>
+    <string name="pair_dialog_text">Confira se o código é o mesmo nos dois aparelhos.</string>
+    <string name="pair_waiting">Aceite no outro aparelho. O código deve ser este:</string>
+    <string name="pair_request_title">Parear com \"%1$s\"?</string>
+    <string name="pair_request_code">Código: %1$s</string>
+    <string name="pair_request_text">Toque para ver o código.</string>
+    <string name="pair_outgoing_title">Pareando com "%1$s"</string>
+    <string name="pair_done">Pareado com \"%1$s\".</string>
+    <string name="pair_rejected">\"%1$s\" recusou o pareamento.</string>
+    <string name="pair_timeout">O pedido para \"%1$s\" expirou. Tente de novo.</string>
+    <string name="pair_unpaired_by_peer">\"%1$s\" desfez o pareamento.</string>
+    <string name="pair_unreachable">\"%1$s\" não respondeu. Tente de novo.</string>
+    <string name="pair_clock_skew">O relógio de \"%1$s\" está diferente deste. Acerte a hora e tente de novo.</string>
+
+    <!-- Cartões -->
+    <string name="card_media">Mídia</string>
+    <string name="card_gallery">Galeria do PC</string>
+    <string name="card_touchpad">Touchpad</string>
+    <string name="card_commands">Comandos</string>
+    <string name="card_volume">Volume do PC</string>
+    <string name="card_permissions">Falta permitir</string>
+    <string name="battery_level">%1$d%%</string>
+
+    <!-- Permissões -->
+    <string name="permission_title">Permissão</string>
+    <string name="permission_notifications">O Elo avisa por notificação sobre pareamentos e arquivos recebidos.</string>
+    <string name="permission_notification_access">Para mostrar as notificações deste celular no PC, ative o Elo na próxima tela.</string>
+    <string name="permission_media_access">Para controlar pelo PC as músicas e vídeos deste celular, ative o Elo na próxima tela.</string>
+    <string name="permission_sms">Para ler e enviar SMS pelo PC, permita o acesso às mensagens e aos contatos.</string>
+    <string name="permission_calls">Para avisar o PC das chamadas, com o nome de quem liga, e atender por lá, permita o acesso ao telefone e aos contatos.</string>
+    <string name="permission_gallery">Para o PC ver suas fotos e vídeos, permita o acesso à galeria.</string>
+    <string name="permission_signal">Para mostrar no PC o sinal da operadora, permita o acesso ao telefone.</string>
+    <string name="permission_camera">Para usar o celular como webcam, permita o acesso à câmera.</string>
+    <string name="gate_notifications">Notificações no PC</string>
+    <string name="gate_media">Mídia do celular no PC</string>
+    <string name="gate_sms">Mensagens no PC</string>
+    <string name="gate_calls">Chamadas no PC</string>
+    <string name="gate_gallery">Fotos no PC</string>
+    <string name="gate_signal">Sinal da operadora</string>
+
+    <!-- Mídia -->
+    <string name="media_nothing_playing">Nada tocando</string>
+    <string name="media_no_players">Nenhum player aberto no PC.</string>
+    <string name="media_play">Tocar</string>
+    <string name="media_pause">Pausar</string>
+    <string name="media_play_pause">Tocar ou pausar</string>
+    <string name="media_previous">Anterior</string>
+    <string name="media_next">Próxima</string>
+    <string name="media_volume">Volume</string>
+
+    <!-- Compartilhar -->
+    <string name="share_pick_device">Enviar para</string>
+    <string name="share_no_devices">Nenhum aparelho pareado conectado.</string>
+    <string name="share_sending_to">Enviando para \"%1$s\"</string>
+    <string name="share_started">Enviando</string>
+    <string name="share_sending">Enviando %1$d de %2$d para \"%3$s\"</string>
+    <plurals name="share_sent">
+        <item quantity="one">%1$d arquivo enviado para \"%2$s\"</item>
+        <item quantity="many">%1$d arquivos enviados para \"%2$s\"</item>
+        <item quantity="other">%1$d arquivos enviados para \"%2$s\"</item>
+    </plurals>
+    <string name="share_send_failed">Alguns arquivos não chegaram a \"%1$s\". Tente de novo.</string>
+    <plurals name="share_receiving">
+        <item quantity="one">Recebendo %1$d arquivo de \"%2$s\"</item>
+        <item quantity="many">Recebendo %1$d arquivos de \"%2$s\"</item>
+        <item quantity="other">Recebendo %1$d arquivos de \"%2$s\"</item>
+    </plurals>
+    <plurals name="share_received">
+        <item quantity="one">%1$d arquivo recebido de \"%2$s\"</item>
+        <item quantity="many">%1$d arquivos recebidos de \"%2$s\"</item>
+        <item quantity="other">%1$d arquivos recebidos de \"%2$s\"</item>
+    </plurals>
+    <string name="share_failed">Falha ao receber de \"%1$s\". Peça para enviar de novo.</string>
+    <string name="share_saved_in">Salvo em Downloads/Elo</string>
+    <string name="share_url_title">Link de \"%1$s\"</string>
+    <string name="share_text_title">Texto de \"%1$s\" copiado</string>
+    <string name="share_target_label">Enviar para o PC</string>
+
+    <!-- Área de transferência -->
+    <string name="clipboard_sent">Área de transferência enviada</string>
+    <string name="clipboard_empty">A área de transferência está vazia</string>
+    <string name="clipboard_tile">Enviar área de transferência</string>
+
+    <!-- Notificações do PC -->
+    <string name="pc_notification_subtext">%1$s em %2$s</string>
+    <string name="reply_sent">Resposta enviada</string>
+    <string name="unknown_sender">Desconhecido</string>
+    <string name="ping_received">Ping</string>
+
+    <!-- Encontrar -->
+    <string name="findmyphone_title">Procurando o celular</string>
+    <string name="findmyphone_text">\"%1$s\" está tocando este celular. Toque para parar.</string>
+    <string name="findmyphone_found">Achou!</string>
+
+    <!-- Galeria -->
+    <string name="gallery_card_text">Veja e baixe as fotos do computador.</string>
+    <string name="gallery_all">Tudo</string>
+    <string name="gallery_empty">Nenhuma foto por aqui.</string>
+    <string name="gallery_downloading">Baixando</string>
+    <string name="gallery_downloaded">%1$s salvo em Downloads/Elo</string>
+    <string name="gallery_download_failed">Não deu para baixar de \"%1$s\". Tente de novo.</string>
+
+    <!-- Touchpad -->
+    <string name="touchpad_hint">Arraste para mover. Dois dedos para rolar.</string>
+    <string name="touchpad_type">Digite aqui para escrever no PC</string>
+    <string name="touchpad_keyboard">Teclado</string>
+    <string name="mouse_left">Esquerdo</string>
+    <string name="mouse_middle">Meio</string>
+    <string name="mouse_right">Direito</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_backspace">Apagar</string>
+    <string name="key_escape">Esc</string>
+    <string name="key_tab">Tab</string>
+    <string name="key_left">←</string>
+    <string name="key_up">↑</string>
+    <string name="key_down">↓</string>
+    <string name="key_right">→</string>
+
+    <!-- Comandos e volume -->
+    <string name="commands_empty">Nenhum comando configurado no PC.</string>
+    <string name="volume_empty">Nenhuma saída de som encontrada.</string>
+    <string name="volume_mute">Silenciar</string>
+
+    <!-- Configurações -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_functions">Funções</string>
+    <string name="settings_device_name">Nome deste celular</string>
+    <string name="settings_device_id">Identificador: %1$s</string>
+
+    <!-- Plugins -->
+    <string name="plugin_battery">Bateria</string>
+    <string name="plugin_battery_description">Mostra a bateria do PC e envia a deste celular.</string>
+    <string name="plugin_clipboard">Área de transferência</string>
+    <string name="plugin_clipboard_description">Copie num aparelho e cole no outro.</string>
+    <string name="plugin_share">Compartilhar</string>
+    <string name="plugin_share_description">Arquivos, links e textos nos dois sentidos.</string>
+    <string name="plugin_notifications">Notificações no PC</string>
+    <string name="plugin_notifications_description">Mostra as notificações deste celular no PC, com resposta.</string>
+    <string name="plugin_pc_notifications">Notificações do PC</string>
+    <string name="plugin_pc_notifications_description">Mostra neste celular as notificações do PC.</string>
+    <string name="plugin_mpris_remote">Controle de mídia</string>
+    <string name="plugin_mpris_remote_description">Controle as músicas e vídeos do PC.</string>
+    <string name="plugin_mpris_receiver">Mídia do celular</string>
+    <string name="plugin_mpris_receiver_description">O PC controla as músicas e vídeos deste celular.</string>
+    <string name="plugin_telephony">Chamadas</string>
+    <string name="plugin_telephony_description">Avisa o PC de chamadas e deixa atender por lá.</string>
+    <string name="plugin_sms">Mensagens</string>
+    <string name="plugin_sms_description">Leia e envie SMS pelo PC.</string>
+    <string name="plugin_gallery_server">Fotos no PC</string>
+    <string name="plugin_gallery_server_description">O PC vê e baixa as fotos e vídeos deste celular.</string>
+    <string name="plugin_gallery_browser">Galeria do PC</string>
+    <string name="plugin_gallery_browser_description">Veja e baixe as fotos do PC.</string>
+    <string name="plugin_findmyphone">Encontrar</string>
+    <string name="plugin_findmyphone_description">Faça o celular ou o PC tocar alto.</string>
+    <string name="plugin_mousepad">Touchpad e teclado</string>
+    <string name="plugin_mousepad_description">Use o celular como mouse e teclado do PC.</string>
+    <string name="plugin_runcommand">Comandos</string>
+    <string name="plugin_runcommand_description">Rode os comandos que você configurou no PC.</string>
+    <string name="plugin_systemvolume">Volume do PC</string>
+    <string name="plugin_systemvolume_description">Ajuste o volume de cada saída de som do PC.</string>
+    <string name="plugin_connectivity">Sinal da operadora</string>
+    <string name="plugin_connectivity_description">Mostra no PC o sinal do celular.</string>
+    <string name="plugin_ping">Ping</string>
+    <string name="plugin_ping_description">Mande um aviso rápido para conferir a conexão.</string>
+    <string name="plugin_camera">Webcam</string>
+    <string name="plugin_camera_description">Use a câmera do celular como webcam do PC.</string>
+    <string name="plugin_screen">Espelhar tela</string>
+    <string name="plugin_screen_description">Mostre e controle a tela do celular no PC.</string>
+
+    <!-- Câmera -->
+    <string name="camera_request_title">"%1$s" quer usar a câmera</string>
+    <string name="camera_request_text">Toque para começar a transmissão.</string>
+    <string name="camera_streaming_title">Câmera em uso pelo PC</string>
+    <string name="camera_streaming_text">Transmitindo para "%1$s"</string>
+    <string name="camera_no_request">Nenhum pedido da câmera agora.</string>
+    <string name="camera_start">Começar</string>
+
+    <!-- Tela -->
+    <string name="screen_request_title">"%1$s" quer ver a tela</string>
+    <string name="screen_request_text">Toque para permitir o espelhamento.</string>
+    <string name="screen_streaming_title">Tela espelhada no PC</string>
+    <string name="screen_streaming_text">Transmitindo para "%1$s"</string>
+    <string name="screen_input_hint">Para controlar pelo PC, ative o Elo em Acessibilidade.</string>
+    <string name="accessibility_description">Deixa o PC tocar e digitar neste celular durante o espelhamento.</string>
+    <string name="gate_screen_control">Controle da tela pelo PC</string>
+    <string name="permission_screen_control">Para o PC tocar e digitar na tela espelhada, ative o Elo na próxima tela.</string>
+    <string name="settings_service_notification">Notificação do serviço</string>
+    <string name="settings_service_notification_description">Desative para escondê-la. O Elo continua conectado ao computador.</string>
+    <string name="action_disable">Desativar</string>
+</resources>

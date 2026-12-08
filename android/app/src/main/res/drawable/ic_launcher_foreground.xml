@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dois elos entrelaçados: o celular e o computador. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M44,54m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+        android:strokeWidth="7"
+        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M64,54m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0"
+        android:strokeWidth="7"
+        android:strokeColor="#FFA6EBF7"
+        android:fillColor="#00000000" />
+    <!-- Trecho do primeiro elo por cima, para parecer entrelaçado. -->
+    <path
+        android:pathData="M57.2,43.2A15,15 0,0 1,59 54"
+        android:strokeWidth="7"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="butt"
+        android:fillColor="#00000000" />
+</vector>
