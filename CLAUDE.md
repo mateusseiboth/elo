@@ -42,6 +42,15 @@ Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo 
   `XDG_CONFIG_HOME` próprio e `deviceType: "phone"` no `config.json`. Para ver a interface sem mexer na
   área de trabalho: `gtk4-broadwayd :N --port 80N` + `GDK_BACKEND=broadway` + `google-chrome --headless
   --screenshot`, um `broadwayd` novo por captura (reaproveitar mostra quadro velho).
+- Testar SMS e chamada sem celular: AVD `android-36` (Play Store) com `-gpu host` e `DISPLAY` de um
+  Xvfb (SwiftShader e ANGLE dão segfault aqui; sem display o GL não sobe). Rodar tudo num
+  `unshare -rn` com interface dummy (IPv4 e IPv6, senão o modem do emulador não resolve `::1`), adb
+  com `ADB_VENDOR_KEYS=~/.android/adbkey`, `elod` de teste com `extraAddresses: ["127.0.0.2"]` e
+  `nft` fazendo DNAT de `127.0.0.2:1716/udp` para a porta do `adb emu redir add udp:<porta>:1716`.
+  SMS e chamada: `adb emu sms send` / `adb emu gsm call`. O roteiro do vídeo está em
+  `android/store/declaracoes.md`.
+- `elo-gtk` fora da sessão: nunca exporte `GTK_THEME` (nem vazio), o libadwaita perde o estilo e os
+  diálogos ficam sem fundo. Os ícones do app estão em `~/.local/share`: inclua no `XDG_DATA_DIRS`.
 - Nunca `pkill -f` com texto que apareça na própria linha de comando do shell: ele mata o shell.
   E nunca `pkill -x elod` durante testes: derruba também o serviço real do dono. Encerre só os de
   teste pelo executável (`readlink /proc/<pid>/exe` terminando em `target/debug/elod`).

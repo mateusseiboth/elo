@@ -34,11 +34,31 @@ Todas as funções ficam disponíveis sem login. Para testar, instale o CapivaCo
 - **Função principal:** espelhar no computador as mensagens e chamadas do celular (ler e responder
   SMS, ver quem liga, atender, recusar, discar pelo computador).
 - **Exceção da política:** "Sincronização ou transferência de SMS ou chamadas entre dispositivos"
-  (computador pareado), a mesma do KDE Connect. Declarado assim na 0.2.1.
-- **Permissões:** `READ_SMS`, `SEND_SMS`, `RECEIVE_SMS`, `READ_CALL_LOG`, `READ_PHONE_STATE`,
+  (computador pareado), a mesma do KDE Connect.
+- **Permissões:** `READ_SMS`, `SEND_SMS`, `READ_CALL_LOG`, `READ_PHONE_STATE`,
   `ANSWER_PHONE_CALLS`, `CALL_PHONE`, `READ_CONTACTS`.
-- **Vídeo de demonstração:** mostrar uma SMS chegando e sendo respondida no computador, e uma
-  chamada atendida pelo computador.
+- **Rejeição da 0.2.1 (dez/2026):** "Missing user prompt for permissions access" e "Unable to verify
+  core functionality". O pedido só aparecia com um PC pareado, então o revisor não viu nem o diálogo
+  nem a função. Na 0.2.2 a tela de primeiro uso (`WelcomeScreen`) pede SMS, chamadas e avisos logo
+  ao abrir o app, sempre com a explicação antes do diálogo do sistema.
+- **Vídeo:** https://github.com/mateusseiboth/elo/releases/download/v0.2.1/capivaconnect-sms-chamadas.mp4
+  Mostra, sem cortes: a tela de primeiro uso, os diálogos do sistema, o pareamento, uma SMS chegando e
+  respondida no computador, e uma chamada atendida pelo computador. Mudou o fluxo, grave de novo.
+
+Campo "Instruções para revisão" (limite de 500 caracteres, em inglês, que é o que a revisão lê).
+O texto da 0.2.1 dizia que cada permissão só era pedida ao ligar a função, e foi isso que a revisão
+não conseguiu ver:
+
+```text
+The first screen asks for each permission: tap Permitir next to Mensagens (SMS) or Chamadas (calls), then Continuar, and Android's dialogs appear. To verify: install CapivaConnect for Linux (github.com/mateusseiboth/elo) on a PC on the same Wi-Fi, tap the PC in the app, Parear, accept on the PC. SMS received show on the PC (Mensagens) and replies typed there are sent by the phone. Calls show on the PC with Atender/Recusar. No server: data only goes to the paired PC. See the video.
+```
+
+Campo "Instruções do vídeo": o link do vídeo acima. Na 0.2.1 ele ficou vazio.
+
+Como o vídeo foi gravado: AVD `android-36` (Play Store) num namespace de rede próprio (`unshare -rn`)
+com um `elod` de teste, `elo-gtk` num Xvfb (sem `GTK_THEME` no ambiente, senão o libadwaita perde o
+estilo) e SMS e chamada simulados pelo console do emulador (`adb emu sms send`, `adb emu gsm call`).
+O emulador só sobe com `-gpu host` apontando para o Xvfb; SwiftShader e ANGLE caem nesta máquina.
 
 ## Serviço de acessibilidade
 
