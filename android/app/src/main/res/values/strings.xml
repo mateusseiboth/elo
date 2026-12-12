@@ -26,6 +26,7 @@
     <string name="quick_clipboard">Copiar no PC</string>
     <string name="quick_ring">Tocar</string>
     <string name="ring_sent">O PC vai tocar</string>
+    <string name="action_start">Começar</string>
     <string name="action_send_files">Enviar arquivo</string>
     <string name="action_stop">Parar</string>
     <string name="action_unpair">Desparear</string>
@@ -86,7 +87,7 @@
     <string name="permission_notification_access">Para mostrar as notificações deste celular no PC, ative o CapivaConnect na próxima tela.</string>
     <string name="permission_media_access">Para controlar pelo PC as músicas e vídeos deste celular, ative o CapivaConnect na próxima tela.</string>
     <string name="permission_sms">Para ler e enviar SMS pelo PC, permita o acesso às mensagens e aos contatos.</string>
-    <string name="permission_calls">Para avisar o PC das chamadas, com o nome de quem liga, e atender por lá, permita o acesso ao telefone e aos contatos.</string>
+    <string name="permission_calls">Para avisar o PC das chamadas, com o nome de quem liga, e atender ou ligar por lá, permita o acesso ao telefone, ao registro de chamadas e aos contatos.</string>
     <string name="permission_gallery">Para o PC ver suas fotos e vídeos, permita o acesso à galeria.</string>
     <string name="permission_signal">Para mostrar no PC o sinal da operadora, permita o acesso ao telefone.</string>
     <string name="permission_camera">Para usar o celular como webcam, permita o acesso à câmera.</string>
@@ -96,6 +97,15 @@
     <string name="gate_calls">Chamadas no PC</string>
     <string name="gate_gallery">Fotos no PC</string>
     <string name="gate_signal">Sinal da operadora</string>
+
+    <!-- Primeiro uso -->
+    <string name="welcome_title">Boas-vindas ao CapivaConnect</string>
+    <string name="welcome_text">Permita o que você quer usar no PC. Dá para mudar depois.</string>
+    <string name="welcome_sms">Leia e responda SMS pelo PC.</string>
+    <string name="welcome_calls">Veja quem liga, atenda e ligue pelo PC.</string>
+    <string name="welcome_notifications">Avisos</string>
+    <string name="welcome_notifications_text">Pareamento e arquivos recebidos.</string>
+    <string name="welcome_granted">Permitido</string>
 
     <!-- Mídia -->
     <string name="media_nothing_playing">Nada tocando</string>

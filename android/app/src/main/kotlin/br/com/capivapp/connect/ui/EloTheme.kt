@@ -98,10 +98,11 @@ private val EloShapes = Shapes(
 )
 
 /** Estilo do código de pareamento: grande, espaçado e monoespaçado. */
+// Cabe numa linha mesmo no diálogo de um celular de 360 dp.
 val PairingCodeStyle = TextStyle(
-    fontSize = 40.sp,
+    fontSize = 32.sp,
     fontWeight = FontWeight.Bold,
-    letterSpacing = 6.sp,
+    letterSpacing = 4.sp,
     fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
 )
 

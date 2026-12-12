@@ -71,6 +71,8 @@ fun PairingCode(code: String?, explanation: Int) {
                     it.chunked(4).joinToString(" "),
                     style = PairingCodeStyle,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    maxLines = 1,
+                    softWrap = false,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
                 )
             }

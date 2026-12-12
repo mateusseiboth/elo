@@ -5,6 +5,7 @@ import android.content.Context
 import br.com.capivapp.connect.core.CertificateManager
 import br.com.capivapp.connect.core.LocalDevice
 import br.com.capivapp.connect.core.NotificationChannels
+import br.com.capivapp.connect.core.Onboarding
 import br.com.capivapp.connect.core.TrustStore
 import br.com.capivapp.connect.device.DeviceRegistry
 import br.com.capivapp.connect.link.LanLinkProvider
@@ -27,6 +28,8 @@ object Elo {
         private set
     lateinit var localDevice: LocalDevice
         private set
+    lateinit var onboarding: Onboarding
+        private set
     lateinit var certificates: CertificateManager
         private set
     lateinit var trustStore: TrustStore
@@ -42,6 +45,7 @@ object Elo {
         context = app.applicationContext
         NotificationChannels.create(context)
         localDevice = LocalDevice(context)
+        onboarding = Onboarding(context)
         certificates = CertificateManager(context, localDevice.deviceId)
         trustStore = TrustStore(context)
         plugins = PluginHost(context, PluginFactory.create(context))

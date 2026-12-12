@@ -5,6 +5,8 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 
 /** Telas do app. */
 sealed interface Route {
+    data object Welcome : Route
+
     data object Devices : Route
 
     data object Settings : Route

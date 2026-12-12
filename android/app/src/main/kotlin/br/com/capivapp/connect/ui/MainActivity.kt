@@ -17,6 +17,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import br.com.capivapp.connect.Elo
 import br.com.capivapp.connect.service.EloService
 import br.com.capivapp.connect.ui.screens.CommandsScreen
 import br.com.capivapp.connect.ui.screens.DeviceScreen
@@ -26,6 +27,7 @@ import br.com.capivapp.connect.ui.screens.MediaScreen
 import br.com.capivapp.connect.ui.screens.SettingsScreen
 import br.com.capivapp.connect.ui.screens.TouchpadScreen
 import br.com.capivapp.connect.ui.screens.VolumeScreen
+import br.com.capivapp.connect.ui.screens.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
     private var navigator: Navigator? = null
@@ -51,6 +53,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun routesFor(intent: Intent?): List<Route> {
+        if (!Elo.onboarding.isDone) return listOf(Route.Welcome)
         val deviceId = intent?.getStringExtra(EXTRA_DEVICE) ?: return listOf(Route.Devices)
         val base = listOf(Route.Devices, Route.Device(deviceId))
         return if (intent.getStringExtra(EXTRA_SCREEN) == SCREEN_MEDIA) base + Route.Media(deviceId) else base
@@ -88,6 +91,7 @@ private fun RouteContent(nav: Navigator) {
 @Composable
 private fun Screen(nav: Navigator, route: Route) {
     when (route) {
+        Route.Welcome -> WelcomeScreen(nav)
         Route.Devices -> DevicesScreen(nav)
         Route.Settings -> SettingsScreen(nav)
         is Route.Device -> DeviceScreen(nav, route.deviceId)
