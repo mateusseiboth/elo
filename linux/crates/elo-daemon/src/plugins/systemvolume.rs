@@ -21,7 +21,7 @@ fn describe_sink(sink: &Value) -> String {
         .iter()
         .filter_map(|value| value.as_str())
         .find(|text| !text.is_empty() && *text != "(null)")
-        .unwrap_or("Saída de áudio")
+        .unwrap_or("Audio output")
         .to_owned()
 }
 
