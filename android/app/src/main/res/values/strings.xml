@@ -82,10 +82,10 @@
     <!-- Permissions -->
     <string name="permission_title">Permission</string>
     <string name="permission_notifications">CapivaConnect uses notifications for pairing requests and received files.</string>
-    <string name="permission_notification_access">To show this phone's notifications on the PC, turn on CapivaConnect on the next screen.</string>
-    <string name="permission_media_access">To control this phone's music and videos from the PC, turn on CapivaConnect on the next screen.</string>
+    <string name="permission_notification_access">To show this phone\'s notifications on the PC, turn on CapivaConnect on the next screen.</string>
+    <string name="permission_media_access">To control this phone\'s music and videos from the PC, turn on CapivaConnect on the next screen.</string>
     <string name="permission_sms">To read and send SMS from the PC, allow access to messages and contacts.</string>
-    <string name="permission_calls">To tell the PC about calls, with the caller's name, and to answer or place calls from there, allow access to the phone, call log and contacts.</string>
+    <string name="permission_calls">To tell the PC about calls, with the caller\'s name, and to answer or place calls from there, allow access to the phone, call log and contacts.</string>
     <string name="permission_gallery">To let the PC see your photos and videos, allow access to the gallery.</string>
     <string name="permission_signal">To show the carrier signal on the PC, allow access to the phone.</string>
     <string name="permission_camera">To use the phone as a webcam, allow access to the camera.</string>
@@ -157,7 +157,7 @@
     <string name="findmyphone_found">Found it!</string>
 
     <!-- Gallery -->
-    <string name="gallery_card_text">View and download the computer's photos.</string>
+    <string name="gallery_card_text">View and download the computer\'s photos.</string>
     <string name="gallery_all">All</string>
     <string name="gallery_empty">No photos here.</string>
     <string name="gallery_downloading">Downloading</string>
@@ -188,48 +188,48 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_functions">Features</string>
-    <string name="settings_device_name">This phone's name</string>
+    <string name="settings_device_name">This phone\'s name</string>
     <string name="settings_device_id">ID: %1$s</string>
 
     <!-- Plugins -->
     <string name="plugin_battery">Battery</string>
-    <string name="plugin_battery_description">Shows the PC battery and sends this phone's.</string>
+    <string name="plugin_battery_description">Shows the PC battery and sends this phone\'s.</string>
     <string name="plugin_clipboard">Clipboard</string>
     <string name="plugin_clipboard_description">Copy on one device and paste on the other.</string>
     <string name="plugin_share">Share</string>
     <string name="plugin_share_description">Files, links and text in both directions.</string>
     <string name="plugin_notifications">Notifications on PC</string>
-    <string name="plugin_notifications_description">Shows this phone's notifications on the PC, with replies.</string>
+    <string name="plugin_notifications_description">Shows this phone\'s notifications on the PC, with replies.</string>
     <string name="plugin_pc_notifications">PC notifications</string>
-    <string name="plugin_pc_notifications_description">Shows the PC's notifications on this phone.</string>
+    <string name="plugin_pc_notifications_description">Shows the PC\'s notifications on this phone.</string>
     <string name="plugin_mpris_remote">Media control</string>
-    <string name="plugin_mpris_remote_description">Control the PC's music and videos.</string>
+    <string name="plugin_mpris_remote_description">Control the PC\'s music and videos.</string>
     <string name="plugin_mpris_receiver">Phone media</string>
-    <string name="plugin_mpris_receiver_description">The PC controls this phone's music and videos.</string>
+    <string name="plugin_mpris_receiver_description">The PC controls this phone\'s music and videos.</string>
     <string name="plugin_telephony">Calls</string>
     <string name="plugin_telephony_description">Tells the PC about calls and lets you answer there.</string>
     <string name="plugin_sms">Messages</string>
     <string name="plugin_sms_description">Read and send SMS from the PC.</string>
     <string name="plugin_gallery_server">Photos on PC</string>
-    <string name="plugin_gallery_server_description">The PC sees and downloads this phone's photos and videos.</string>
+    <string name="plugin_gallery_server_description">The PC sees and downloads this phone\'s photos and videos.</string>
     <string name="plugin_gallery_browser">PC gallery</string>
-    <string name="plugin_gallery_browser_description">View and download the PC's photos.</string>
+    <string name="plugin_gallery_browser_description">View and download the PC\'s photos.</string>
     <string name="plugin_findmyphone">Find</string>
     <string name="plugin_findmyphone_description">Make the phone or the PC ring loudly.</string>
     <string name="plugin_mousepad">Touchpad and keyboard</string>
-    <string name="plugin_mousepad_description">Use the phone as the PC's mouse and keyboard.</string>
+    <string name="plugin_mousepad_description">Use the phone as the PC\'s mouse and keyboard.</string>
     <string name="plugin_runcommand">Commands</string>
     <string name="plugin_runcommand_description">Run the commands you set up on the PC.</string>
     <string name="plugin_systemvolume">PC volume</string>
     <string name="plugin_systemvolume_description">Adjust the volume of each sound output on the PC.</string>
     <string name="plugin_connectivity">Carrier signal</string>
-    <string name="plugin_connectivity_description">Shows the phone's signal on the PC.</string>
+    <string name="plugin_connectivity_description">Shows the phone\'s signal on the PC.</string>
     <string name="plugin_ping">Ping</string>
     <string name="plugin_ping_description">Send a quick alert to check the connection.</string>
     <string name="plugin_camera">Webcam</string>
-    <string name="plugin_camera_description">Use the phone's camera as the PC's webcam.</string>
+    <string name="plugin_camera_description">Use the phone\'s camera as the PC\'s webcam.</string>
     <string name="plugin_screen">Mirror screen</string>
-    <string name="plugin_screen_description">Show and control the phone's screen on the PC.</string>
+    <string name="plugin_screen_description">Show and control the phone\'s screen on the PC.</string>
 
     <!-- Camera -->
     <string name="camera_request_title">"%1$s" wants to use the camera</string>
