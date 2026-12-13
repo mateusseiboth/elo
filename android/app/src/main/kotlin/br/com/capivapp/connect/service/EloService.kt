@@ -1,5 +1,6 @@
 package br.com.capivapp.connect.service
 
+import br.com.capivapp.connect.core.AppLocale
 import br.com.capivapp.connect.core.runQuietly
 import android.app.Notification
 import android.app.Service
@@ -27,6 +28,8 @@ import kotlinx.coroutines.launch
  * conexões e plugins. Os dados ficam no [Elo]; aqui só ligamos e desligamos.
  */
 class EloService : Service() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     private var multicastLock: WifiManager.MulticastLock? = null
     private var retryJob: Job? = null
 

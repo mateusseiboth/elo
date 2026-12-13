@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.clipboard
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
@@ -15,6 +17,8 @@ import br.com.capivapp.connect.service.EloService
  * transferência do PC. Lê enquanto a permissão do compartilhamento vale e fecha.
  */
 class ClipboardCopyActivity : Activity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         EloService.start(this)

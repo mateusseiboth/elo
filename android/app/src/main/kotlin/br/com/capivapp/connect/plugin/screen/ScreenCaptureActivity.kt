@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.screen
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.app.Activity
 import android.media.projection.MediaProjectionManager
 import android.os.Bundle
@@ -11,6 +13,8 @@ import br.com.capivapp.connect.R
 
 /** Tela invisível que pede ao Android o consentimento para capturar a tela. */
 class ScreenCaptureActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     private val consent = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val request = Elo.plugins.get<ScreenPlugin>().consumePending()
         val data = result.data

@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.share
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -29,6 +31,8 @@ import br.com.capivapp.connect.protocol.PacketTypes
 
 /** "Enviar para o PC" no menu de compartilhamento: escolhe o aparelho e envia. */
 class ShareActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         EloService.start(this)

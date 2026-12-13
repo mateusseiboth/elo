@@ -1,183 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="app_name">CapivaConnect</string>
 
-    <!-- Ações -->
-    <string name="action_accept">Aceitar</string>
-    <string name="action_allow">Permitir</string>
-    <string name="action_back">Voltar</string>
-    <string name="action_cancel">Cancelar</string>
-    <string name="action_close">Fechar</string>
-    <string name="action_continue">Continuar</string>
-    <string name="action_download">Baixar</string>
-    <string name="action_more">Mais opções</string>
-    <string name="action_not_now">Agora não</string>
-    <string name="action_open_commands">Ver comandos</string>
-    <string name="action_open_controls">Abrir controles</string>
-    <string name="action_open_gallery">Ver fotos do PC</string>
-    <string name="action_open_volume">Ajustar volume</string>
-    <string name="action_pair">Parear</string>
-    <string name="action_ping">Enviar ping</string>
-    <string name="action_refresh">Procurar aparelhos</string>
-    <string name="action_reject">Recusar</string>
-    <string name="action_reply">Responder</string>
-    <string name="action_save">Salvar</string>
-    <string name="action_search_again">Procurar de novo</string>
-    <string name="quick_clipboard">Copiar no PC</string>
-    <string name="quick_ring">Tocar</string>
-    <string name="ring_sent">O PC vai tocar</string>
-    <string name="action_start">Começar</string>
-    <string name="action_send_files">Enviar arquivo</string>
-    <string name="action_stop">Parar</string>
-    <string name="action_unpair">Desparear</string>
+    <!-- Actions -->
+    <string name="action_accept">Accept</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_download">Download</string>
+    <string name="action_more">More options</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_open_commands">View commands</string>
+    <string name="action_open_controls">Open controls</string>
+    <string name="action_open_gallery">View PC photos</string>
+    <string name="action_open_volume">Adjust volume</string>
+    <string name="action_pair">Pair</string>
+    <string name="action_ping">Send ping</string>
+    <string name="action_refresh">Search for devices</string>
+    <string name="action_reject">Decline</string>
+    <string name="action_reply">Reply</string>
+    <string name="action_save">Save</string>
+    <string name="action_search_again">Search again</string>
+    <string name="quick_clipboard">Copy to PC</string>
+    <string name="quick_ring">Ring</string>
+    <string name="ring_sent">The PC will ring</string>
+    <string name="action_start">Start</string>
+    <string name="action_send_files">Send file</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_unpair">Unpair</string>
 
-    <!-- Canais de notificação -->
-    <string name="channel_service">Conexão em segundo plano</string>
-    <string name="channel_pairing">Pedidos de pareamento</string>
-    <string name="channel_transfers">Arquivos e links</string>
-    <string name="channel_messages">Avisos</string>
-    <string name="channel_pc_notifications">Notificações do PC</string>
-    <string name="channel_find_my_phone">Encontrar o celular</string>
-    <string name="channel_media">Mídia do PC</string>
-    <string name="channel_requests">Pedidos do PC</string>
+    <!-- Notification channels -->
+    <string name="channel_service">Background connection</string>
+    <string name="channel_pairing">Pairing requests</string>
+    <string name="channel_transfers">Files and links</string>
+    <string name="channel_messages">Alerts</string>
+    <string name="channel_pc_notifications">PC notifications</string>
+    <string name="channel_find_my_phone">Find my phone</string>
+    <string name="channel_media">PC media</string>
+    <string name="channel_requests">PC requests</string>
 
-    <!-- Serviço -->
+    <!-- Device list -->
+    <string name="devices_nearby">Nearby</string>
+    <string name="devices_empty_title">No devices found</string>
+    <string name="devices_empty_text">Open CapivaConnect or KDE Connect on your computer, on the same Wi-Fi network.</string>
+    <string name="status_available">Available to pair</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_out_of_reach">Out of range</string>
+    <string name="status_pairing">Pairing</string>
+    <string name="status_wants_to_pair">Wants to pair</string>
+    <string name="device_gone">This device is no longer nearby.</string>
+    <string name="device_out_of_reach">Out of range. Turn on the computer on the same Wi-Fi network.</string>
+    <string name="banner_notifications">Allow notifications to see pairing requests and received files.</string>
 
-    <!-- Lista de aparelhos -->
-    <string name="devices_nearby">Por perto</string>
-    <string name="devices_empty_title">Nenhum aparelho encontrado</string>
-    <string name="devices_empty_text">Abra o CapivaConnect ou o KDE Connect no computador, na mesma rede Wi-Fi.</string>
-    <string name="status_available">Disponível para parear</string>
-    <string name="status_connected">Conectado</string>
-    <string name="status_out_of_reach">Fora de alcance</string>
-    <string name="status_pairing">Pareando</string>
-    <string name="status_wants_to_pair">Quer parear</string>
-    <string name="device_gone">Este aparelho não está mais por perto.</string>
-    <string name="device_out_of_reach">Fora de alcance. Ligue o computador na mesma rede Wi-Fi.</string>
-    <string name="banner_notifications">Permita as notificações para ver pedidos de pareamento e arquivos recebidos.</string>
+    <!-- Pairing -->
+    <string name="pair_card_title">Pair</string>
+    <string name="pair_card_text">Pair to share files, media and notifications with this device.</string>
+    <string name="pair_dialog_text">Check that the code is the same on both devices.</string>
+    <string name="pair_waiting">Accept on the other device. The code should be this one:</string>
+    <string name="pair_request_title">Pair with \"%1$s\"?</string>
+    <string name="pair_request_code">Code: %1$s</string>
+    <string name="pair_request_text">Tap to see the code.</string>
+    <string name="pair_outgoing_title">Pairing with "%1$s"</string>
+    <string name="pair_done">Paired with \"%1$s\".</string>
+    <string name="pair_rejected">\"%1$s\" declined the pairing.</string>
+    <string name="pair_timeout">The request to \"%1$s\" expired. Try again.</string>
+    <string name="pair_unpaired_by_peer">\"%1$s\" unpaired this device.</string>
+    <string name="pair_unreachable">\"%1$s\" did not respond. Try again.</string>
+    <string name="pair_clock_skew">The clock on \"%1$s\" differs from this one. Fix the time and try again.</string>
 
-    <!-- Pareamento -->
-    <string name="pair_card_title">Parear</string>
-    <string name="pair_card_text">Pareie para trocar arquivos, mídia e notificações com este aparelho.</string>
-    <string name="pair_dialog_text">Confira se o código é o mesmo nos dois aparelhos.</string>
-    <string name="pair_waiting">Aceite no outro aparelho. O código deve ser este:</string>
-    <string name="pair_request_title">Parear com \"%1$s\"?</string>
-    <string name="pair_request_code">Código: %1$s</string>
-    <string name="pair_request_text">Toque para ver o código.</string>
-    <string name="pair_outgoing_title">Pareando com "%1$s"</string>
-    <string name="pair_done">Pareado com \"%1$s\".</string>
-    <string name="pair_rejected">\"%1$s\" recusou o pareamento.</string>
-    <string name="pair_timeout">O pedido para \"%1$s\" expirou. Tente de novo.</string>
-    <string name="pair_unpaired_by_peer">\"%1$s\" desfez o pareamento.</string>
-    <string name="pair_unreachable">\"%1$s\" não respondeu. Tente de novo.</string>
-    <string name="pair_clock_skew">O relógio de \"%1$s\" está diferente deste. Acerte a hora e tente de novo.</string>
-
-    <!-- Cartões -->
-    <string name="card_media">Mídia</string>
-    <string name="card_gallery">Galeria do PC</string>
+    <!-- Cards -->
+    <string name="card_media">Media</string>
+    <string name="card_gallery">PC gallery</string>
     <string name="card_touchpad">Touchpad</string>
-    <string name="card_commands">Comandos</string>
-    <string name="card_volume">Volume do PC</string>
-    <string name="card_permissions">Falta permitir</string>
+    <string name="card_commands">Commands</string>
+    <string name="card_volume">PC volume</string>
+    <string name="card_permissions">Permissions needed</string>
     <string name="battery_level">%1$d%%</string>
 
-    <!-- Permissões -->
-    <string name="permission_title">Permissão</string>
-    <string name="permission_notifications">O CapivaConnect avisa por notificação sobre pareamentos e arquivos recebidos.</string>
-    <string name="permission_notification_access">Para mostrar as notificações deste celular no PC, ative o CapivaConnect na próxima tela.</string>
-    <string name="permission_media_access">Para controlar pelo PC as músicas e vídeos deste celular, ative o CapivaConnect na próxima tela.</string>
-    <string name="permission_sms">Para ler e enviar SMS pelo PC, permita o acesso às mensagens e aos contatos.</string>
-    <string name="permission_calls">Para avisar o PC das chamadas, com o nome de quem liga, e atender ou ligar por lá, permita o acesso ao telefone, ao registro de chamadas e aos contatos.</string>
-    <string name="permission_gallery">Para o PC ver suas fotos e vídeos, permita o acesso à galeria.</string>
-    <string name="permission_signal">Para mostrar no PC o sinal da operadora, permita o acesso ao telefone.</string>
-    <string name="permission_camera">Para usar o celular como webcam, permita o acesso à câmera.</string>
-    <string name="gate_notifications">Notificações no PC</string>
-    <string name="gate_media">Mídia do celular no PC</string>
-    <string name="gate_sms">Mensagens no PC</string>
-    <string name="gate_calls">Chamadas no PC</string>
-    <string name="gate_gallery">Fotos no PC</string>
-    <string name="gate_signal">Sinal da operadora</string>
+    <!-- Permissions -->
+    <string name="permission_title">Permission</string>
+    <string name="permission_notifications">CapivaConnect uses notifications for pairing requests and received files.</string>
+    <string name="permission_notification_access">To show this phone's notifications on the PC, turn on CapivaConnect on the next screen.</string>
+    <string name="permission_media_access">To control this phone's music and videos from the PC, turn on CapivaConnect on the next screen.</string>
+    <string name="permission_sms">To read and send SMS from the PC, allow access to messages and contacts.</string>
+    <string name="permission_calls">To tell the PC about calls, with the caller's name, and to answer or place calls from there, allow access to the phone, call log and contacts.</string>
+    <string name="permission_gallery">To let the PC see your photos and videos, allow access to the gallery.</string>
+    <string name="permission_signal">To show the carrier signal on the PC, allow access to the phone.</string>
+    <string name="permission_camera">To use the phone as a webcam, allow access to the camera.</string>
+    <string name="gate_notifications">Notifications on PC</string>
+    <string name="gate_media">Phone media on PC</string>
+    <string name="gate_sms">Messages on PC</string>
+    <string name="gate_calls">Calls on PC</string>
+    <string name="gate_gallery">Photos on PC</string>
+    <string name="gate_signal">Carrier signal</string>
 
-    <!-- Primeiro uso -->
-    <string name="welcome_title">Boas-vindas ao CapivaConnect</string>
-    <string name="welcome_text">Permita o que você quer usar no PC. Dá para mudar depois.</string>
-    <string name="welcome_sms">Leia e responda SMS pelo PC.</string>
-    <string name="welcome_calls">Veja quem liga, atenda e ligue pelo PC.</string>
-    <string name="welcome_notifications">Avisos</string>
-    <string name="welcome_notifications_text">Pareamento e arquivos recebidos.</string>
-    <string name="welcome_granted">Permitido</string>
+    <!-- First use -->
+    <string name="welcome_title">Welcome to CapivaConnect</string>
+    <string name="welcome_text">Allow what you want to use on the PC. You can change this later.</string>
+    <string name="welcome_sms">Read and reply to SMS from the PC.</string>
+    <string name="welcome_calls">See who is calling, answer and place calls from the PC.</string>
+    <string name="welcome_notifications">Alerts</string>
+    <string name="welcome_notifications_text">Pairing and received files.</string>
+    <string name="welcome_granted">Allowed</string>
 
-    <!-- Mídia -->
-    <string name="media_nothing_playing">Nada tocando</string>
-    <string name="media_no_players">Nenhum player aberto no PC.</string>
-    <string name="media_play">Tocar</string>
-    <string name="media_pause">Pausar</string>
-    <string name="media_play_pause">Tocar ou pausar</string>
-    <string name="media_previous">Anterior</string>
-    <string name="media_next">Próxima</string>
+    <!-- Media -->
+    <string name="media_nothing_playing">Nothing playing</string>
+    <string name="media_no_players">No player open on the PC.</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_play_pause">Play or pause</string>
+    <string name="media_previous">Previous</string>
+    <string name="media_next">Next</string>
     <string name="media_volume">Volume</string>
 
-    <!-- Compartilhar -->
-    <string name="share_pick_device">Enviar para</string>
-    <string name="share_no_devices">Nenhum aparelho pareado conectado.</string>
-    <string name="share_sending_to">Enviando para \"%1$s\"</string>
-    <string name="share_started">Enviando</string>
-    <string name="share_sending">Enviando %1$d de %2$d para \"%3$s\"</string>
+    <!-- Share -->
+    <string name="share_pick_device">Send to</string>
+    <string name="share_no_devices">No paired device connected.</string>
+    <string name="share_sending_to">Sending to \"%1$s\"</string>
+    <string name="share_started">Sending</string>
+    <string name="share_sending">Sending %1$d of %2$d to \"%3$s\"</string>
     <plurals name="share_sent">
-        <item quantity="one">%1$d arquivo enviado para \"%2$s\"</item>
-        <item quantity="many">%1$d arquivos enviados para \"%2$s\"</item>
-        <item quantity="other">%1$d arquivos enviados para \"%2$s\"</item>
+        <item quantity="one">%1$d file sent to \"%2$s\"</item>
+        <item quantity="other">%1$d files sent to \"%2$s\"</item>
     </plurals>
-    <string name="share_send_failed">Alguns arquivos não chegaram a \"%1$s\". Tente de novo.</string>
+    <string name="share_send_failed">Some files did not reach \"%1$s\". Try again.</string>
     <plurals name="share_receiving">
-        <item quantity="one">Recebendo %1$d arquivo de \"%2$s\"</item>
-        <item quantity="many">Recebendo %1$d arquivos de \"%2$s\"</item>
-        <item quantity="other">Recebendo %1$d arquivos de \"%2$s\"</item>
+        <item quantity="one">Receiving %1$d file from \"%2$s\"</item>
+        <item quantity="other">Receiving %1$d files from \"%2$s\"</item>
     </plurals>
     <plurals name="share_received">
-        <item quantity="one">%1$d arquivo recebido de \"%2$s\"</item>
-        <item quantity="many">%1$d arquivos recebidos de \"%2$s\"</item>
-        <item quantity="other">%1$d arquivos recebidos de \"%2$s\"</item>
+        <item quantity="one">%1$d file received from \"%2$s\"</item>
+        <item quantity="other">%1$d files received from \"%2$s\"</item>
     </plurals>
-    <string name="share_failed">Falha ao receber de \"%1$s\". Peça para enviar de novo.</string>
-    <string name="share_saved_in">Salvo em Downloads/CapivaConnect</string>
-    <string name="share_url_title">Link de \"%1$s\"</string>
-    <string name="share_text_title">Texto de \"%1$s\" copiado</string>
-    <string name="share_target_label">Enviar para o PC</string>
+    <string name="share_failed">Could not receive from \"%1$s\". Ask to send again.</string>
+    <string name="share_saved_in">Saved in Downloads/CapivaConnect</string>
+    <string name="share_url_title">Link from \"%1$s\"</string>
+    <string name="share_text_title">Text from \"%1$s\" copied</string>
+    <string name="share_target_label">Send to PC</string>
 
-    <!-- Área de transferência -->
-    <string name="clipboard_sent">Área de transferência enviada</string>
-    <string name="clipboard_empty">A área de transferência está vazia</string>
-    <string name="clipboard_tile">Enviar área de transferência</string>
+    <!-- Clipboard -->
+    <string name="clipboard_sent">Clipboard sent</string>
+    <string name="clipboard_empty">The clipboard is empty</string>
+    <string name="clipboard_tile">Send clipboard</string>
 
-    <!-- Notificações do PC -->
-    <string name="pc_notification_subtext">%1$s em %2$s</string>
-    <string name="reply_sent">Resposta enviada</string>
-    <string name="unknown_sender">Desconhecido</string>
+    <!-- PC notifications -->
+    <string name="pc_notification_subtext">%1$s in %2$s</string>
+    <string name="reply_sent">Reply sent</string>
+    <string name="unknown_sender">Unknown</string>
     <string name="ping_received">Ping</string>
 
-    <!-- Encontrar -->
-    <string name="findmyphone_title">Procurando o celular</string>
-    <string name="findmyphone_text">\"%1$s\" está tocando este celular. Toque para parar.</string>
-    <string name="findmyphone_found">Achou!</string>
+    <!-- Find -->
+    <string name="findmyphone_title">Finding the phone</string>
+    <string name="findmyphone_text">\"%1$s\" is ringing this phone. Tap to stop.</string>
+    <string name="findmyphone_found">Found it!</string>
 
-    <!-- Galeria -->
-    <string name="gallery_card_text">Veja e baixe as fotos do computador.</string>
-    <string name="gallery_all">Tudo</string>
-    <string name="gallery_empty">Nenhuma foto por aqui.</string>
-    <string name="gallery_downloading">Baixando</string>
-    <string name="gallery_downloaded">%1$s salvo em Downloads/CapivaConnect</string>
-    <string name="gallery_download_failed">Não deu para baixar de \"%1$s\". Tente de novo.</string>
+    <!-- Gallery -->
+    <string name="gallery_card_text">View and download the computer's photos.</string>
+    <string name="gallery_all">All</string>
+    <string name="gallery_empty">No photos here.</string>
+    <string name="gallery_downloading">Downloading</string>
+    <string name="gallery_downloaded">%1$s saved in Downloads/CapivaConnect</string>
+    <string name="gallery_download_failed">Could not download from \"%1$s\". Try again.</string>
 
     <!-- Touchpad -->
-    <string name="touchpad_hint">Arraste para mover. Dois dedos para rolar.</string>
-    <string name="touchpad_type">Digite aqui para escrever no PC</string>
-    <string name="touchpad_keyboard">Teclado</string>
-    <string name="mouse_left">Esquerdo</string>
-    <string name="mouse_middle">Meio</string>
-    <string name="mouse_right">Direito</string>
+    <string name="touchpad_hint">Drag to move. Two fingers to scroll.</string>
+    <string name="touchpad_type">Type here to write on the PC</string>
+    <string name="touchpad_keyboard">Keyboard</string>
+    <string name="mouse_left">Left</string>
+    <string name="mouse_middle">Middle</string>
+    <string name="mouse_right">Right</string>
     <string name="key_enter">Enter</string>
-    <string name="key_backspace">Apagar</string>
+    <string name="key_backspace">Delete</string>
     <string name="key_escape">Esc</string>
     <string name="key_tab">Tab</string>
     <string name="key_left">←</string>
@@ -185,78 +180,82 @@
     <string name="key_down">↓</string>
     <string name="key_right">→</string>
 
-    <!-- Comandos e volume -->
-    <string name="commands_empty">Nenhum comando configurado no PC.</string>
-    <string name="volume_empty">Nenhuma saída de som encontrada.</string>
-    <string name="volume_mute">Silenciar</string>
+    <!-- Commands and volume -->
+    <string name="commands_empty">No commands set up on the PC.</string>
+    <string name="volume_empty">No sound output found.</string>
+    <string name="volume_mute">Mute</string>
 
-    <!-- Configurações -->
-    <string name="settings_title">Configurações</string>
-    <string name="settings_functions">Funções</string>
-    <string name="settings_device_name">Nome deste celular</string>
-    <string name="settings_device_id">Identificador: %1$s</string>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_functions">Features</string>
+    <string name="settings_device_name">This phone's name</string>
+    <string name="settings_device_id">ID: %1$s</string>
 
     <!-- Plugins -->
-    <string name="plugin_battery">Bateria</string>
-    <string name="plugin_battery_description">Mostra a bateria do PC e envia a deste celular.</string>
-    <string name="plugin_clipboard">Área de transferência</string>
-    <string name="plugin_clipboard_description">Copie num aparelho e cole no outro.</string>
-    <string name="plugin_share">Compartilhar</string>
-    <string name="plugin_share_description">Arquivos, links e textos nos dois sentidos.</string>
-    <string name="plugin_notifications">Notificações no PC</string>
-    <string name="plugin_notifications_description">Mostra as notificações deste celular no PC, com resposta.</string>
-    <string name="plugin_pc_notifications">Notificações do PC</string>
-    <string name="plugin_pc_notifications_description">Mostra neste celular as notificações do PC.</string>
-    <string name="plugin_mpris_remote">Controle de mídia</string>
-    <string name="plugin_mpris_remote_description">Controle as músicas e vídeos do PC.</string>
-    <string name="plugin_mpris_receiver">Mídia do celular</string>
-    <string name="plugin_mpris_receiver_description">O PC controla as músicas e vídeos deste celular.</string>
-    <string name="plugin_telephony">Chamadas</string>
-    <string name="plugin_telephony_description">Avisa o PC de chamadas e deixa atender por lá.</string>
-    <string name="plugin_sms">Mensagens</string>
-    <string name="plugin_sms_description">Leia e envie SMS pelo PC.</string>
-    <string name="plugin_gallery_server">Fotos no PC</string>
-    <string name="plugin_gallery_server_description">O PC vê e baixa as fotos e vídeos deste celular.</string>
-    <string name="plugin_gallery_browser">Galeria do PC</string>
-    <string name="plugin_gallery_browser_description">Veja e baixe as fotos do PC.</string>
-    <string name="plugin_findmyphone">Encontrar</string>
-    <string name="plugin_findmyphone_description">Faça o celular ou o PC tocar alto.</string>
-    <string name="plugin_mousepad">Touchpad e teclado</string>
-    <string name="plugin_mousepad_description">Use o celular como mouse e teclado do PC.</string>
-    <string name="plugin_runcommand">Comandos</string>
-    <string name="plugin_runcommand_description">Rode os comandos que você configurou no PC.</string>
-    <string name="plugin_systemvolume">Volume do PC</string>
-    <string name="plugin_systemvolume_description">Ajuste o volume de cada saída de som do PC.</string>
-    <string name="plugin_connectivity">Sinal da operadora</string>
-    <string name="plugin_connectivity_description">Mostra no PC o sinal do celular.</string>
+    <string name="plugin_battery">Battery</string>
+    <string name="plugin_battery_description">Shows the PC battery and sends this phone's.</string>
+    <string name="plugin_clipboard">Clipboard</string>
+    <string name="plugin_clipboard_description">Copy on one device and paste on the other.</string>
+    <string name="plugin_share">Share</string>
+    <string name="plugin_share_description">Files, links and text in both directions.</string>
+    <string name="plugin_notifications">Notifications on PC</string>
+    <string name="plugin_notifications_description">Shows this phone's notifications on the PC, with replies.</string>
+    <string name="plugin_pc_notifications">PC notifications</string>
+    <string name="plugin_pc_notifications_description">Shows the PC's notifications on this phone.</string>
+    <string name="plugin_mpris_remote">Media control</string>
+    <string name="plugin_mpris_remote_description">Control the PC's music and videos.</string>
+    <string name="plugin_mpris_receiver">Phone media</string>
+    <string name="plugin_mpris_receiver_description">The PC controls this phone's music and videos.</string>
+    <string name="plugin_telephony">Calls</string>
+    <string name="plugin_telephony_description">Tells the PC about calls and lets you answer there.</string>
+    <string name="plugin_sms">Messages</string>
+    <string name="plugin_sms_description">Read and send SMS from the PC.</string>
+    <string name="plugin_gallery_server">Photos on PC</string>
+    <string name="plugin_gallery_server_description">The PC sees and downloads this phone's photos and videos.</string>
+    <string name="plugin_gallery_browser">PC gallery</string>
+    <string name="plugin_gallery_browser_description">View and download the PC's photos.</string>
+    <string name="plugin_findmyphone">Find</string>
+    <string name="plugin_findmyphone_description">Make the phone or the PC ring loudly.</string>
+    <string name="plugin_mousepad">Touchpad and keyboard</string>
+    <string name="plugin_mousepad_description">Use the phone as the PC's mouse and keyboard.</string>
+    <string name="plugin_runcommand">Commands</string>
+    <string name="plugin_runcommand_description">Run the commands you set up on the PC.</string>
+    <string name="plugin_systemvolume">PC volume</string>
+    <string name="plugin_systemvolume_description">Adjust the volume of each sound output on the PC.</string>
+    <string name="plugin_connectivity">Carrier signal</string>
+    <string name="plugin_connectivity_description">Shows the phone's signal on the PC.</string>
     <string name="plugin_ping">Ping</string>
-    <string name="plugin_ping_description">Mande um aviso rápido para conferir a conexão.</string>
+    <string name="plugin_ping_description">Send a quick alert to check the connection.</string>
     <string name="plugin_camera">Webcam</string>
-    <string name="plugin_camera_description">Use a câmera do celular como webcam do PC.</string>
-    <string name="plugin_screen">Espelhar tela</string>
-    <string name="plugin_screen_description">Mostre e controle a tela do celular no PC.</string>
+    <string name="plugin_camera_description">Use the phone's camera as the PC's webcam.</string>
+    <string name="plugin_screen">Mirror screen</string>
+    <string name="plugin_screen_description">Show and control the phone's screen on the PC.</string>
 
-    <!-- Câmera -->
-    <string name="camera_request_title">"%1$s" quer usar a câmera</string>
-    <string name="camera_request_text">Toque para começar a transmissão.</string>
-    <string name="camera_streaming_title">Câmera em uso pelo PC</string>
-    <string name="camera_streaming_text">Transmitindo para "%1$s"</string>
-    <string name="camera_no_request">Nenhum pedido da câmera agora.</string>
-    <string name="camera_start">Começar</string>
+    <!-- Camera -->
+    <string name="camera_request_title">"%1$s" wants to use the camera</string>
+    <string name="camera_request_text">Tap to start streaming.</string>
+    <string name="camera_streaming_title">Camera in use by the PC</string>
+    <string name="camera_streaming_text">Streaming to "%1$s"</string>
+    <string name="camera_no_request">No camera request right now.</string>
+    <string name="camera_start">Start</string>
 
-    <!-- Tela -->
-    <string name="screen_request_title">"%1$s" quer ver a tela</string>
-    <string name="screen_request_text">Toque para permitir o espelhamento.</string>
-    <string name="screen_streaming_title">Tela espelhada no PC</string>
-    <string name="screen_streaming_text">Transmitindo para "%1$s"</string>
-    <string name="screen_input_hint">Para controlar pelo PC, ative o CapivaConnect em Acessibilidade.</string>
-    <string name="accessibility_description">Deixa o PC tocar e digitar neste celular durante o espelhamento.</string>
-    <string name="gate_screen_control">Controle da tela pelo PC</string>
-    <string name="permission_screen_control">O CapivaConnect usa o serviço de acessibilidade do Android para o computador pareado tocar, deslizar e digitar neste celular enquanto você espelha a tela.\n\nEle só localiza o campo de texto em foco para digitar nele. Nada do que aparece na tela é guardado ou enviado por ele.\n\nPara aceitar, ative o CapivaConnect na próxima tela.</string>
-    <string name="settings_service_notification">Notificação do serviço</string>
-    <string name="settings_service_notification_description">Desative para escondê-la. O CapivaConnect continua conectado ao computador.</string>
-    <string name="action_disable">Desativar</string>
-    <string name="share_copy_label">Copiar no computador</string>
-    <string name="clipboard_copied_pc">Copiado no computador</string>
-    <string name="clipboard_copy_failed">Não deu para copiar. Confira se o computador está conectado.</string>
+    <!-- Screen -->
+    <string name="screen_request_title">"%1$s" wants to see the screen</string>
+    <string name="screen_request_text">Tap to allow mirroring.</string>
+    <string name="screen_streaming_title">Screen mirrored on the PC</string>
+    <string name="screen_streaming_text">Streaming to "%1$s"</string>
+    <string name="screen_input_hint">To control from the PC, turn on CapivaConnect in Accessibility.</string>
+    <string name="accessibility_description">Lets the PC tap and type on this phone while mirroring.</string>
+    <string name="gate_screen_control">Screen control from the PC</string>
+    <string name="permission_screen_control">CapivaConnect uses the Android accessibility service so the paired computer can tap, swipe and type on this phone while you mirror the screen.\n\nIt only finds the focused text field to type into it. Nothing shown on the screen is stored or sent by it.\n\nTo accept, turn on CapivaConnect on the next screen.</string>
+    <string name="settings_service_notification">Service notification</string>
+    <string name="settings_service_notification_description">Turn off to hide it. CapivaConnect stays connected to the computer.</string>
+    <string name="action_disable">Turn off</string>
+    <string name="share_copy_label">Copy on computer</string>
+    <string name="clipboard_copied_pc">Copied on computer</string>
+    <string name="clipboard_copy_failed">Could not copy. Check that the computer is connected.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english">English</string>
+    <string name="language_portuguese">Português</string>
 </resources>

@@ -1,5 +1,6 @@
 package br.com.capivapp.connect.plugin.screen
 
+import br.com.capivapp.connect.core.AppLocale
 import android.app.Notification
 import android.app.Service
 import android.content.Context
@@ -29,6 +30,8 @@ import kotlin.math.roundToInt
 
 /** Captura a tela num display virtual ligado ao encoder H.264 e transmite pelo payload `-1`. */
 class ScreenStreamService : Service() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     private var projection: MediaProjection? = null
     private var display: VirtualDisplay? = null
     private var encoder: H264Encoder? = null

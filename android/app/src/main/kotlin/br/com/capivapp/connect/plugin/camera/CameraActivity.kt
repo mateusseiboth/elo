@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.camera
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.Manifest
 import android.os.Bundle
 import android.view.WindowManager
@@ -39,6 +41,8 @@ import br.com.capivapp.connect.ui.rememberPermissionRequest
 
 /** Tela aberta pelo pedido do PC: libera a câmera e mostra que a transmissão está ativa. */
 class CameraActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)

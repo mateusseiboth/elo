@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.findmyphone
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -26,6 +28,8 @@ import br.com.capivapp.connect.ui.EloTheme
 
 /** Tela cheia com um botão grande de parar, aberta pela notificação. */
 class FindMyPhoneActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setShowWhenLocked(true)

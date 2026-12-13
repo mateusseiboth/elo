@@ -23,7 +23,7 @@ Integração Android ↔ Linux no estilo Continuity da Apple, sobre o protocolo 
 - Plugins são **Strategy**: um mapa tipo de pacote → handler. Nada de `if`/`else` em cadeia por tipo.
 - Nomes: verbo/prefixo em inglês (`send`, `upload`, `find`, `is`, `has`, `on`), substantivo do domínio pode
   ficar em português.
-- Texto de tela em português, curto, sem travessão, dizendo o que aconteceu e o que fazer.
+- Texto de tela do Android: inglês em `res/values` (padrão) e português em `values-pt-rBR`/`values-pt`; toda string nova entra nos três arquivos. Idioma do app: padrão do sistema, com seletor em Configurações (`core/AppLocale.kt`, `res/xml/locales_config.xml`). Texto de tela curto, sem travessão, dizendo o que aconteceu e o que fazer.
 - Não instale nada no celular nem rode `adb install` sem o dono pedir.
 - Portão de saída: Linux `cargo fmt --check`, `cargo clippy --all-targets` (pedantic, sem avisos),
   `cargo test`; Android `./gradlew :app:assembleDebug :protocol:build :app:lint` sem erros.

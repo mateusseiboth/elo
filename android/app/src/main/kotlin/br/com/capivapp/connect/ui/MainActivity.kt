@@ -1,5 +1,6 @@
 package br.com.capivapp.connect.ui
 
+import br.com.capivapp.connect.core.AppLocale
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -30,6 +31,8 @@ import br.com.capivapp.connect.ui.screens.VolumeScreen
 import br.com.capivapp.connect.ui.screens.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     private var navigator: Navigator? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {

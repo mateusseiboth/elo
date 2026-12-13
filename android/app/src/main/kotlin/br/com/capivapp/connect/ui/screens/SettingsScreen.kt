@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -23,12 +25,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.capivapp.connect.Elo
 import br.com.capivapp.connect.R
+import br.com.capivapp.connect.core.AppLocale
 import br.com.capivapp.connect.core.NotificationChannels
 import br.com.capivapp.connect.ui.EloTopBar
 import br.com.capivapp.connect.ui.Navigator
@@ -41,6 +45,7 @@ fun SettingsScreen(nav: Navigator) {
     Scaffold(topBar = { EloTopBar(stringResource(R.string.settings_title), onBack = nav::back) }) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             item { DeviceNameField() }
+            item { LanguageRow() }
             item { ServiceNotificationRow() }
             item { SectionTitle(stringResource(R.string.settings_functions)) }
             items(Elo.plugins.all, key = { it.key }) { plugin ->
@@ -61,6 +66,37 @@ fun SettingsScreen(nav: Navigator) {
             }
         }
     }
+}
+
+private val languageLabels = mapOf(
+    AppLocale.SYSTEM to R.string.language_system,
+    AppLocale.ENGLISH to R.string.language_english,
+    AppLocale.PORTUGUESE to R.string.language_portuguese,
+)
+
+/** Idioma do app: padrão do sistema, inglês ou português. */
+@Composable
+private fun LanguageRow() {
+    val activity = LocalActivity.current ?: return
+    var expanded by remember { mutableStateOf(false) }
+    val current = AppLocale.current(activity)
+    ListItem(
+        headlineContent = { Text(stringResource(R.string.settings_language)) },
+        trailingContent = {
+            TextButton(onClick = { expanded = true }) { Text(stringResource(languageLabels.getValue(current))) }
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                AppLocale.choices.forEach { tag ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(languageLabels.getValue(tag))) },
+                        onClick = {
+                            expanded = false
+                            if (tag != current) AppLocale.set(activity, tag)
+                        },
+                    )
+                }
+            }
+        },
+    )
 }
 
 /** Atalho para desligar o canal da notificação do serviço (o serviço segue rodando). */

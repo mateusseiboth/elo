@@ -137,3 +137,11 @@ navegação, ícones arredondados, ícone adaptativo (dois elos) e splash screen
 - `TrustAllX509TrustManager`: aponta para dentro do jar do BouncyCastle, não para código do
   CapivaConnect. O nosso `TrustManager` aceita qualquer certificado só antes do pareamento (TOFU, como o
   protocolo manda) e faz pinagem depois.
+
+## Idiomas
+
+O app vem em inglês (`res/values`, padrão) e português do Brasil (`res/values-pt-rBR`; `values-pt` é cópia para os demais
+falantes de português). Por padrão segue o idioma do sistema. Em Configurações > Idioma o usuário escolhe Padrão do
+sistema, English ou Português. No Android 13+ a escolha usa o `LocaleManager` (a mesma lista de Configurações do Android >
+Idioma do app, declarada em `res/xml/locales_config.xml`); antes disso `core/AppLocale.kt` guarda a escolha e aplica em
+`attachBaseContext` de cada Activity, Service e do Application. String nova entra nos três `strings.xml`.

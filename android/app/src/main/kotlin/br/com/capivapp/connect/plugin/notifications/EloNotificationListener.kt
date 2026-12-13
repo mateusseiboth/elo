@@ -1,5 +1,6 @@
 package br.com.capivapp.connect.plugin.notifications
 
+import br.com.capivapp.connect.core.AppLocale
 import android.content.ComponentName
 import android.content.Context
 import android.provider.Settings
@@ -14,6 +15,8 @@ import kotlinx.coroutines.flow.asStateFlow
  * de mídia dos outros apps (plugin de mídia no sentido celular → PC).
  */
 class EloNotificationListener : NotificationListenerService() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onListenerConnected() {
         instance.value = this
         sink?.onListenerReady(this)

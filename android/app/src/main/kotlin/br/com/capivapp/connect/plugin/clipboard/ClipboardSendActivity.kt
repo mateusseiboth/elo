@@ -1,5 +1,7 @@
 package br.com.capivapp.connect.plugin.clipboard
 
+import android.content.Context
+import br.com.capivapp.connect.core.AppLocale
 import android.app.Activity
 import android.widget.Toast
 import br.com.capivapp.connect.Elo
@@ -10,6 +12,8 @@ import br.com.capivapp.connect.R
  * esperamos a janela ganhar foco, lemos, enviamos e fechamos.
  */
 class ClipboardSendActivity : Activity() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (!hasFocus) return

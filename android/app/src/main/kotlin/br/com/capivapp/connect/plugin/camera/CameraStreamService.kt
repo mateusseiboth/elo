@@ -1,5 +1,6 @@
 package br.com.capivapp.connect.plugin.camera
 
+import br.com.capivapp.connect.core.AppLocale
 import android.app.Notification
 import android.content.Context
 import android.content.Intent
@@ -34,6 +35,8 @@ import kotlinx.serialization.json.put
  * câmera, para continuar com a tela apagada; o CameraX segue o ciclo de vida do serviço.
  */
 class CameraStreamService : LifecycleService() {
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLocale.wrap(newBase))
+
     private var encoder: H264Encoder? = null
     private var provider: ProcessCameraProvider? = null
     private var request: CameraRequest? = null
