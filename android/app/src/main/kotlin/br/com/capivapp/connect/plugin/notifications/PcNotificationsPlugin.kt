@@ -71,7 +71,7 @@ class PcNotificationsPlugin(private val context: Context) : Plugin() {
             builder.setDeleteIntent(broadcast(requestCode, PcNotificationActionReceiver.dismiss(context, device.id, id)))
         }
         packet.strings("actions").forEachIndexed { index, action ->
-            val intent = PcNotificationActionReceiver.action(context, device.id, id, action)
+            val intent = PcNotificationActionReceiver.action(context, device.id, id, action, index)
             builder.addAction(0, action, broadcast(requestCode + index + 1, intent))
         }
         packet.string("requestReplyId")?.let { replyId -> builder.addAction(replyAction(requestCode, device, replyId)) }
@@ -91,9 +91,11 @@ class PcNotificationsPlugin(private val context: Context) : Plugin() {
 
     private fun tagOf(device: Device) = "pc:${device.id}"
 
-    fun sendAction(deviceId: String, key: String, action: String) = send(deviceId, PacketTypes.NOTIFICATION_ACTION) {
+    /** [index] é a posição da ação na lista do PC: duas ações com o mesmo título não se confundem. */
+    fun sendAction(deviceId: String, key: String, action: String, index: Int?) = send(deviceId, PacketTypes.NOTIFICATION_ACTION) {
         put("key", key)
         put("action", action)
+        index?.let { put("actionIndex", it) }
     }
 
     fun sendReply(deviceId: String, replyId: String, message: String) = send(deviceId, PacketTypes.NOTIFICATION_REPLY) {
@@ -120,10 +122,15 @@ class PcNotificationActionReceiver : BroadcastReceiver() {
         val key = intent.getStringExtra(EXTRA_KEY) ?: return
         val strategies: Map<String, () -> Unit> = mapOf(
             ACTION_DISMISS to { plugin.sendDismiss(deviceId, key) },
-            ACTION_INVOKE to { plugin.sendAction(deviceId, key, intent.getStringExtra(EXTRA_ACTION).orEmpty()) },
+            ACTION_INVOKE to { onInvoke(plugin, deviceId, key, intent) },
             ACTION_REPLY to { onReply(context, plugin, deviceId, key, intent) },
         )
         strategies[intent.action]?.invoke()
+    }
+
+    private fun onInvoke(plugin: PcNotificationsPlugin, deviceId: String, key: String, intent: Intent) {
+        val index = intent.getIntExtra(EXTRA_INDEX, NO_INDEX).takeIf { it != NO_INDEX }
+        plugin.sendAction(deviceId, key, intent.getStringExtra(EXTRA_ACTION).orEmpty(), index)
     }
 
     private fun onReply(context: Context, plugin: PcNotificationsPlugin, deviceId: String, replyId: String, intent: Intent) {
@@ -137,6 +144,8 @@ class PcNotificationActionReceiver : BroadcastReceiver() {
         private const val EXTRA_DEVICE = "device"
         private const val EXTRA_KEY = "key"
         private const val EXTRA_ACTION = "action"
+        private const val EXTRA_INDEX = "index"
+        private const val NO_INDEX = -1
         private const val ACTION_DISMISS = "br.com.capivapp.connect.PC_NOTIFICATION_DISMISS"
         private const val ACTION_INVOKE = "br.com.capivapp.connect.PC_NOTIFICATION_ACTION"
         private const val ACTION_REPLY = "br.com.capivapp.connect.PC_NOTIFICATION_REPLY"
@@ -146,8 +155,8 @@ class PcNotificationActionReceiver : BroadcastReceiver() {
 
         fun dismiss(context: Context, deviceId: String, key: String) = base(context, ACTION_DISMISS, deviceId, key)
 
-        fun action(context: Context, deviceId: String, key: String, action: String) =
-            base(context, ACTION_INVOKE, deviceId, key).putExtra(EXTRA_ACTION, action)
+        fun action(context: Context, deviceId: String, key: String, action: String, index: Int) =
+            base(context, ACTION_INVOKE, deviceId, key).putExtra(EXTRA_ACTION, action).putExtra(EXTRA_INDEX, index)
 
         fun reply(context: Context, deviceId: String, replyId: String) = base(context, ACTION_REPLY, deviceId, replyId)
     }

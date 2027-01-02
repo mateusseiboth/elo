@@ -35,7 +35,7 @@ Connect não tem. Por isso também conversa com o KDE Connect oficial, o GSConne
 | GNOME | Celular no topo da tela (bateria, sinal, o que toca, notificações, ações rápidas) e contatos e conversas na busca da Visão Geral | |
 | Mais | Bateria, sinal da operadora, contatos | Bateria, volume, bloquear, comandos |
 
-O app Android está na versão 0.4.0 e vem em inglês, português e russo (tradução de abdurrohmanc1k-usm).
+O app Android está na versão 0.4.1 e vem em inglês, português e russo (tradução de abdurrohmanc1k-usm).
 
 ## Estrutura
 

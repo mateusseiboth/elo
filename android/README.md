@@ -69,8 +69,8 @@ app/src/main/kotlin/app/elo/android/
 | Bateria | Envia a do celular (ao conectar e a cada mudança, aviso abaixo de 15%) e mostra a do PC. | `battery` |
 | Área de transferência | Recebe em segundo plano; envia pelo botão, pelo bloco das Configurações Rápidas ou com o app aberto. `clipboard.connect` na conexão. | `clipboard`, `clipboard.connect` |
 | Compartilhar | Recebe arquivos em `Downloads/Elo` (MediaStore) com progresso; link abre pela notificação; texto vai para a área de transferência. "Enviar para o PC" no menu de compartilhamento, vários arquivos com `share.request.update`. | `share.request`, `share.request.update` |
-| Notificações no PC | `NotificationListenerService` envia as notificações com ícone (payload PNG, hash MD5), ações, conversa e resposta via `RemoteInput`; dispensar no PC fecha no celular. | `notification`, `.request`, `.action`, `.reply` |
-| Notificações do PC | Mostra as do PC com ícone, ações, resposta e dispensa sincronizada. | os mesmos, no outro sentido |
+| Notificações no PC | `NotificationListenerService` envia as notificações com ícone (payload PNG, hash MD5), ações, conversa e resposta via `RemoteInput`; dispensar no PC fecha no celular. A ação tocada no PC vem pela posição (`actionIndex`) e abre a tela dela quando o Android deixa (app visível; veja o protocolo). | `notification`, `.request`, `.action`, `.reply` |
+| Notificações do PC | Mostra as do PC com ícone, ações (mandadas com a posição, `actionIndex`), resposta e dispensa sincronizada. | os mesmos, no outro sentido |
 | Controle de mídia | Players do PC: tela com capa grande (cor do cartão tirada da capa), progresso, busca e volume; notificação de mídia com sessão (tela de bloqueio e fones). | `mpris`, `mpris.request` |
 | Mídia do celular | Expõe as MediaSessions do celular ao PC, com capa como payload JPEG. Usa o acesso às notificações. | `mpris`, `mpris.request` |
 | Chamadas | `ringing`, `talking`, `missedCall` e `isCancel`, com nome e foto do contato; `request_mute` silencia o toque; extensão `elo.telephony.action` atende, recusa e desliga pelo `TelecomManager`. | `telephony`, `telephony.request_mute`, `elo.telephony.action` |
@@ -126,6 +126,10 @@ navegação, ícones arredondados, ícone adaptativo (dois elos) e splash screen
 - **Espelhar tela**: o tamanho é fixado no início; girar o celular não redimensiona o fluxo.
   Teclas `up`/`down` dependem do Android 13+, `enter` do Android 11+. O consentimento do Android
   é pedido a cada sessão.
+- **Ações que abrem uma tela, tocadas no PC**: o Android 14+ só deixa um app da Play Store abrir
+  uma tela com o app visível ou logo depois de sair dele. Com o celular apagado, bloqueado ou com
+  outro app na frente, a ação fica barrada (BAL). Ações sem tela (marcar como lida, arquivar,
+  responder) funcionam sempre.
 - **Atender e desligar**: usam `TelecomManager.acceptRingingCall`/`endCall` (obsoletos, ainda
   funcionam com `ANSWER_PHONE_CALLS`); em alguns fabricantes podem não ter efeito.
 - **Sem testes automatizados** (dispensados pelo dono). O `verificationKey` do módulo

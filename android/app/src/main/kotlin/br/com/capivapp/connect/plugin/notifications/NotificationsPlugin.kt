@@ -1,6 +1,7 @@
 package br.com.capivapp.connect.plugin.notifications
 
 import br.com.capivapp.connect.core.runQuietly
+import android.app.ActivityOptions
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.RemoteInput
@@ -10,9 +11,11 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
+import android.os.Build
 import android.os.Bundle
 import android.service.notification.StatusBarNotification
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.graphics.createBitmap
 import br.com.capivapp.connect.R
 import br.com.capivapp.connect.device.Device
@@ -199,9 +202,17 @@ class NotificationsPlugin(private val context: Context) : Plugin(), EloNotificat
 
     private fun onAction(packet: Packet) {
         val key = packet.string("key") ?: return
-        val title = packet.string("action") ?: return
-        val action = actions[key]?.firstOrNull { it.title.toString() == title } ?: return
-        runCatching { action.actionIntent.send() }.onFailure { Log.w(TAG, "ação falhou", it) }
+        val action = findAction(actions[key].orEmpty(), packet.int("actionIndex"), packet.string("action")) ?: return
+        runCatching { sendForUser(action.actionIntent) }.onFailure { Log.w(TAG, "ação falhou", it) }
+    }
+
+    /**
+     * A ação tocada no PC: pela posição na lista enviada ("actionIndex"), conferida pelo título caso a
+     * notificação tenha mudado; só pelo título para quem não manda a posição (KDE Connect, versões antigas).
+     */
+    private fun findAction(usable: List<Notification.Action>, index: Int?, title: String?): Notification.Action? {
+        val byIndex = index?.let(usable::getOrNull)?.takeIf { title == null || it.title.toString() == title }
+        return byIndex ?: usable.firstOrNull { it.title.toString() == title }
     }
 
     private fun onReply(packet: Packet) {
@@ -211,8 +222,32 @@ class NotificationsPlugin(private val context: Context) : Plugin(), EloNotificat
         val results = Bundle().apply { repliable.inputs.forEach { putCharSequence(it.resultKey, message) } }
         val intent = Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         RemoteInput.addResultsToIntent(repliable.inputs.toTypedArray(), intent, results)
-        runCatching { repliable.intent.send(context, 0, intent) }.onFailure { Log.w(TAG, "resposta falhou", it) }
+        runCatching { sendForUser(repliable.intent, intent) }.onFailure { Log.w(TAG, "resposta falhou", it) }
     }
+
+    /**
+     * O toque foi no PC. Sem opção, o Android 14+ barra na hora a ação que abre uma tela (BAL) e dá a
+     * este app só o direito de iniciar serviço. Com a opção, a tela abre quando o Android deixa este
+     * app abrir uma: com o app visível ou logo depois de sair dele. Com a tela apagada, bloqueada ou
+     * outro app na frente, um app da Play Store continua barrado (só app do sistema, companion
+     * associado ou com sobreposição passa). Ações de transmissão e serviço (marcar como lida,
+     * arquivar, responder) não passam por essa regra.
+     */
+    private fun sendForUser(pending: PendingIntent, fillIn: Intent? = null) =
+        pending.send(context, 0, fillIn, null, null, null, backgroundStartOptions())
+
+    // ALLOW_ALWAYS (Android 16+) inclui tudo o que ALLOW_IF_VISIBLE libera; o Android 14 e 15 só
+    // conhecem ALLOWED.
+    @Suppress("DEPRECATION")
+    private fun backgroundStartOptions(): Bundle? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> optionsWith(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS)
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> optionsWith(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+        else -> null
+    }
+
+    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+    private fun optionsWith(mode: Int): Bundle =
+        ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(mode).toBundle()
 
     private companion object {
         const val TAG = "Elo/Notifications"

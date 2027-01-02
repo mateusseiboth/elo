@@ -53,6 +53,28 @@ frente). O PC manda de novo sempre que o estado muda, inclusive quando chega ent
 bloqueado e quando ele é desbloqueado. O celular mostra o aviso do motivo enquanto for `false`. Sem o
 pacote (KDE Connect), o celular não mostra nada.
 
+### Notificações (`kdeconnect.notification.*`, base)
+
+Nos dois sentidos (celular para PC e PC para celular), com o corpo da base: `actions` é a lista de
+títulos das ações sem campo de texto, na ordem em que o dono da notificação as guarda.
+
+`kdeconnect.notification.action {key, action, actionIndex?}`: `action` é o título, como na base.
+`actionIndex` (extensão, ignorada por quem não conhece) é a posição da ação na lista `actions` que
+chegou. Quem recebe pega a ação nessa posição se o título confere (a notificação pode ter mudado no
+caminho) e, senão ou sem `actionIndex` (KDE Connect, versões antigas), a primeira com aquele título.
+Assim duas ações com o mesmo título não se confundem. O `elod` ainda manda só o título.
+
+Quem recebe dispara o PendingIntent da ação como se a pessoa tivesse tocado ali, pedindo ao Android
+para abrir a tela da ação mesmo sem janela própria (`MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS`;
+`ALLOWED` no Android 14 e 15). No LineageOS para PCs a tela abre (o app do sistema tem
+`START_ACTIVITIES_FROM_BACKGROUND`). No celular, o Android só deixa um app da Play Store abrir
+tela com o app visível ou logo depois de sair dele: com a tela apagada, bloqueada ou outro app na
+frente, a ação que abre uma tela continua barrada. Ações que não abrem tela (marcar como lida,
+arquivar, responder) funcionam sempre.
+
+No LineageOS para PCs, tocar numa notificação do celular fecha a notificação no PC e deixa a do
+celular como está: o app dela está no celular. Nenhum pacote vai ao celular.
+
 ## Extensões `kdeconnect.elo.*`
 
 O prefixo `elo` vem do primeiro nome do projeto. Ele fica assim de propósito: é formato de rede,
